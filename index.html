@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="fr-CA">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FactOpex — La secrétaire de poche des entrepreneurs</title>
+<meta name="description" content="Soumissions, bons de travail, factures, heures et dépenses pour les entrepreneurs en construction et en rénovation. Tout reste sur ton téléphone : aucun compte, aucun serveur, aucune pub. Bientôt sur Google Play.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-Du+OJKJSbdUgz5nrHeWWINvez6XKDDU/tyj/5c2uvwo='; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'self'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#0E0F12">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://factopex.com/">
+<link rel="alternate" hreflang="fr" href="https://factopex.com/">
+<link rel="alternate" hreflang="en" href="https://factopex.com/en/">
+<link rel="alternate" hreflang="x-default" href="https://factopex.com/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="FactOpex">
+<meta property="og:locale" content="fr_CA">
+<meta property="og:locale:alternate" content="en_CA">
+<meta property="og:url" content="https://factopex.com/">
+<meta property="og:title" content="FactOpex — La secrétaire de poche des entrepreneurs">
+<meta property="og:description" content="Soumissions, factures, heures et dépenses, sur ton téléphone. Aucun compte, aucun serveur, aucune pub.">
+<meta property="og:image" content="https://factopex.com/assets/img/partage-fr.jpg">
+<meta property="og:image:width" content="1024">
+<meta property="og:image:height" content="500">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="assets/img/icone-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="assets/img/icone-180.png">
+<link rel="preload" href="assets/fonts/barlow-condensed-700.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/source-sans-3-400.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/css/site.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="assets/js/site.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#contenu">Aller au contenu</a>
+
+<svg class="sprite" aria-hidden="true" focusable="false">
+  <defs>
+    <linearGradient id="g-champ" gradientUnits="userSpaceOnUse" x1="0" y1="6" x2="0" y2="217"><stop offset="0" stop-color="#F2DBB8"/><stop offset="1" stop-color="#D2B389"/></linearGradient>
+    <linearGradient id="g-lignes" gradientUnits="userSpaceOnUse" x1="0" y1="95" x2="0" y2="165"><stop offset="0" stop-color="#C2D1DA"/><stop offset="1" stop-color="#B4C7D2"/></linearGradient>
+    <linearGradient id="g-coin" gradientUnits="userSpaceOnUse" x1="200" y1="150" x2="128" y2="214"><stop offset="0" stop-color="#CFDFE5"/><stop offset="1" stop-color="#809CB0"/></linearGradient>
+  </defs>
+  <symbol id="logo" viewBox="0 0 218 227">
+    <path d="M108.5,203 L56,203 A35,35 0 0 1 21,168 L21,81 L109,23.8 L197,81 L197,153.5" fill="none" stroke="url(#g-champ)" stroke-width="30" stroke-miterlimit="4"/>
+    <rect x="58.5" y="94.5" width="99" height="15" rx="5" fill="url(#g-lignes)"/>
+    <rect x="58.5" y="122.5" width="99" height="15" rx="5" fill="url(#g-lignes)"/>
+    <rect x="58.5" y="150.5" width="60" height="15" rx="5" fill="url(#g-lignes)"/>
+    <path d="M212.5,154 L158,154 A35,35 0 0 0 123,189 L123,223 Z" fill="url(#g-coin)"/>
+  </symbol>
+  <symbol id="i-camera" viewBox="0 0 24 24"><path pathLength="1" d="M4 8h3l1.5-2h7L17 8h3v11H4z"/><circle pathLength="1" cx="12" cy="13" r="3.4"/></symbol>
+  <symbol id="i-quote" viewBox="0 0 24 24"><path pathLength="1" d="M18 13.5V19H5V6h5.5"/><path pathLength="1" d="M10.5 13.5l.8-3.3L18.5 3 21 5.5l-7.2 7.2z"/></symbol>
+  <symbol id="i-receipt" viewBox="0 0 24 24"><path pathLength="1" d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path pathLength="1" d="M9 8h6M9 12h6"/></symbol>
+  <symbol id="i-timer" viewBox="0 0 24 24"><circle pathLength="1" cx="12" cy="13.5" r="7.5"/><path pathLength="1" d="M12 13.5V9.5M9.5 3h5M12 3v3"/></symbol>
+  <symbol id="i-note" viewBox="0 0 24 24"><rect pathLength="1" x="5" y="3" width="14" height="18" rx="2"/><path pathLength="1" d="M15 3v18"/></symbol>
+  <symbol id="i-home" viewBox="0 0 24 24"><path pathLength="1" d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><circle pathLength="1" cx="12" cy="12" r="8.5"/><path pathLength="1" d="M8.2 12.3l2.6 2.6 5-5.2"/></symbol>
+  <symbol id="i-doc" viewBox="0 0 24 24"><path pathLength="1" d="M7 3h7l4 4v14H7z"/><path pathLength="1" d="M14 3v4h4M10 12h5M10 16h5"/></symbol>
+  <symbol id="i-gear" viewBox="0 0 24 24"><circle pathLength="1" cx="12" cy="12" r="3"/><path pathLength="1" d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M18.4 5.6l-2.1 2.1M7.7 16.3l-2.1 2.1"/></symbol>
+  <symbol id="i-people" viewBox="0 0 24 24"><circle pathLength="1" cx="9" cy="9" r="3.2"/><path pathLength="1" d="M3 19c.6-3.3 3-5 6-5s5.4 1.7 6 5"/><path pathLength="1" d="M15.5 6.2a3 3 0 010 5.6M17.5 14.5c1.9.6 3.1 2.1 3.5 4.5"/></symbol>
+  <symbol id="i-back" viewBox="0 0 24 24"><path pathLength="1" d="M14.5 5l-7 7 7 7"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24"><rect pathLength="1" x="3.5" y="5.5" width="17" height="13" rx="2"/><path pathLength="1" d="M4 7l8 6 8-6"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path pathLength="1" d="M4 5h16v11H10l-5 4v-4H4z"/></symbol>
+  <symbol id="i-print" viewBox="0 0 24 24"><path pathLength="1" d="M7 9V4h10v5"/><rect pathLength="1" x="4" y="9" width="16" height="8" rx="1.5"/><path pathLength="1" d="M7 14h10v6H7z"/></symbol>
+  <symbol id="i-plane" viewBox="0 0 24 24"><path pathLength="1" d="M21 3L3 10.5l7 2.5 2.5 7z"/><path pathLength="1" d="M21 3l-11 10"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect pathLength="1" x="5" y="10.5" width="14" height="10" rx="2"/><path pathLength="1" d="M8 10.5V8a4 4 0 018 0v2.5"/></symbol>
+  <symbol id="i-server" viewBox="0 0 24 24"><rect pathLength="1" x="4" y="4" width="16" height="6.5" rx="1.5"/><rect pathLength="1" x="4" y="13.5" width="16" height="6.5" rx="1.5"/><path pathLength="1" d="M7.5 7.3h.01M7.5 16.8h.01"/></symbol>
+  <symbol id="i-ad" viewBox="0 0 24 24"><path pathLength="1" d="M4 10v4h3l8 4.5v-13L7 10z"/><path pathLength="1" d="M18 9.5a4 4 0 010 5"/></symbol>
+  <symbol id="i-user" viewBox="0 0 24 24"><circle pathLength="1" cx="12" cy="8.5" r="3.6"/><path pathLength="1" d="M5 20c.8-4 3.6-6 7-6s6.2 2 7 6"/></symbol>
+  <symbol id="i-chart" viewBox="0 0 24 24"><path pathLength="1" d="M4 4v16h16"/><path pathLength="1" d="M8 16v-4M12 16V8M16 16v-6"/></symbol>
+  <symbol id="i-dollar" viewBox="0 0 24 24"><path pathLength="1" d="M12 3v18"/><path pathLength="1" d="M16 7.5c-.6-1.5-2.1-2.3-4-2.3-2.3 0-4 1.2-4 3.2 0 4.4 8.4 2 8.4 6.6 0 2-1.8 3.3-4.4 3.3-2.2 0-3.9-1-4.5-2.7"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle pathLength="1" cx="12" cy="12" r="8.5"/><path pathLength="1" d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path pathLength="1" d="M12 5v14M6 13l6 6 6-6"/></symbol>
+  <symbol id="i-project" viewBox="0 0 24 24"><rect pathLength="1" x="5" y="4.5" width="14" height="16.5" rx="2"/><path pathLength="1" d="M9 4.5V3h6v1.5M9 10h6M9 14h6M9 18h3"/></symbol>
+  <symbol id="i-pen" viewBox="0 0 24 24"><path pathLength="1" d="M3 19c3-6 5-9 6.5-9s.5 6 2.5 6 2.5-4 4-4 1.5 3 5 3"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle pathLength="1" cx="12" cy="12" r="8.5"/><path pathLength="1" d="M3.5 12h17M12 3.5c3 3.2 3 13.8 0 17M12 3.5c-3 3.2-3 13.8 0 17"/></symbol>
+</svg>
+
+<header class="top">
+  <a class="top__brand" href="./" aria-label="FactOpex, accueil"><img src="assets/img/factopex-mot-symbole.webp" width="125" height="26" alt="FactOpex"></a>
+  <nav class="top__nav" aria-label="Sections de la page">
+    <a href="#chemin">Comment ça marche</a>
+    <a href="#fonctions">Fonctions</a>
+    <a href="#donnees">Tes données</a>
+    <a href="#prix">Prix</a>
+    <a href="#questions">Questions</a>
+  </nav>
+  <a class="lang" href="en/" hreflang="en" aria-label="English version"><span class="is-on" aria-hidden="true">FR</span><span lang="en">EN</span></a>
+  <span class="top__bar" aria-hidden="true"></span>
+</header>
+
+<main id="contenu">
+
+<!-- Ouverture -->
+<section class="hero" data-live>
+  <div class="hero__bg" aria-hidden="true">
+    <div class="hero__grid"></div>
+    <div class="hero__glow"></div>
+    <div class="hero__glow hero__glow--b"></div>
+  </div>
+  <div class="wrap hero__in">
+    <div class="hero__txt">
+      <p class="pill"><span class="pill__dot"></span>Bientôt sur Google Play · Android</p>
+      <h1 class="hero__h">
+        <span class="ln"><span style="--i:0">La secrétaire</span></span>
+        <span class="ln"><span style="--i:1">de poche</span></span>
+        <span class="ln"><span style="--i:2" class="brass">des entrepreneurs</span></span>
+      </h1>
+      <span class="hero__rule" aria-hidden="true"></span>
+      <p class="hero__sub">Soumissions, bons de travail, factures, heures et dépenses&nbsp;: tu fais tout sur le chantier, en français ou en anglais. Et tout reste sur ton téléphone.</p>
+      <ul class="hero__zero">
+        <li style="--i:0"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>Aucun compte</li>
+        <li style="--i:1"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>Aucun serveur</li>
+        <li style="--i:2"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg>Aucune pub</li>
+      </ul>
+      <div class="hero__cta">
+        <a class="btn btn--fill" href="#chemin">Voir comment ça marche <svg class="ic" aria-hidden="true"><use href="#i-down"/></svg></a>
+        <span class="hero__trial">Essai gratuit de 14&nbsp;jours</span>
+      </div>
+    </div>
+
+    <div class="hero__vis" aria-hidden="true" data-parallax>
+      <svg class="hero__house" viewBox="0 0 218 227">
+        <path pathLength="1" d="M108.5,203 L56,203 A35,35 0 0 1 21,168 L21,81 L109,23.8 L197,81 L197,153.5"/>
+        <path pathLength="1" d="M108.5,218 L56,218 A50,50 0 0 1 6,168 L6,73 L109,6 L212,73 L212,153.5"/>
+        <path pathLength="1" d="M108.5,188 L56,188 A20,20 0 0 1 36,168 L36,89 L109,41.6 L182,89 L182,153.5"/>
+        <path pathLength="1" d="M212.5,154 L158,154 A35,35 0 0 0 123,189 L123,223 Z"/>
+      </svg>
+      <div class="float float--s" style="--i:0"><div class="float__in"><span class="float__k">Soumission</span><span class="float__no">S-2026-0026</span><i></i><i></i><i class="s"></i><span class="bub bub--blue">En attente</span></div></div>
+      <div class="float float--f" style="--i:1"><div class="float__in"><span class="float__k">Facture</span><span class="float__no">F-2026-0026</span><i></i><i class="s"></i><span class="bub bub--teal">Facturé</span></div></div>
+      <div class="float float--r" style="--i:2"><div class="float__in"><span class="float__k">Reçu</span><span class="float__no">R-2026-0026</span><i></i><i class="s"></i><span class="bub bub--green">Payée</span></div></div>
+      <div class="phone__tilt">
+        <div class="phone">
+          <div class="phone__glass">
+            <div class="screen">
+              <div class="app-top">
+                <span class="app-top__co">Rénovations<br>Boréal inc.</span>
+                <img class="app-top__wm" src="assets/img/factopex-mot-symbole.webp" width="125" height="26" alt="">
+                <span class="app-top__ct"><svg class="ic"><use href="#i-people"/></svg>Contacts</span>
+              </div>
+              <div class="sc sc--home is-on">
+                <div class="sc__body">
+                  <div class="tiles tiles--3">
+                    <span class="tile"><svg class="ic"><use href="#i-camera"/></svg>Photo projet</span>
+                    <span class="tile"><svg class="ic"><use href="#i-quote"/></svg>Soumission</span>
+                    <span class="tile"><svg class="ic"><use href="#i-receipt"/></svg>Dépense</span>
+                  </div>
+                  <div class="tiles tiles--2">
+                    <span class="tile tile--row"><svg class="ic"><use href="#i-timer"/></svg>Chrono</span>
+                    <span class="tile tile--row"><svg class="ic"><use href="#i-note"/></svg>Notes</span>
+                  </div>
+                  <div class="app-sec">Horaire</div>
+                  <div class="card card__row job"><b>Galerie arrière</b><span class="bub bub--brass">En cours</span></div>
+                  <div class="card cal">
+                    <span><b>lun</b></span><span>mar</span><span>mer</span><span>jeu</span><span>ven</span><span>sam</span><span>dim</span>
+                    <i class="c1">Galerie arrière</i>
+                    <i class="c2">Salle de bain</i>
+                  </div>
+                  <div class="app-sec">Choses à faire</div>
+                  <div class="card card__row job"><div><b>Paiement à recevoir</b><small>Cuisine</small></div><span class="amt">2&nbsp;127,04&nbsp;$</span></div>
+                  <div class="app-sec">Soumissions</div>
+                  <div class="card job"><div class="card__row"><b>Salle de bain</b><span class="bub bub--blue">En attente</span></div><div class="card__row"><small>Marie Gagnon</small><span class="amt">4&nbsp;564,51&nbsp;$</span></div><div class="job__bar"></div></div>
+                </div>
+              </div>
+              <div class="app-nav"><span class="on"><svg class="ic"><use href="#i-home"/></svg>Accueil</span><svg class="ic"><use href="#i-check"/></svg><svg class="ic"><use href="#i-doc"/></svg><svg class="ic"><use href="#i-gear"/></svg></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Le chemin de l'argent : le téléphone reste en place, les étapes défilent -->
+<section class="path" id="chemin">
+  <div class="wrap">
+    <header class="sec-h rv">
+      <p class="eyebrow">Comment ça marche</p>
+      <h2>De la soumission au paiement, sans quitter le chantier</h2>
+    </header>
+    <div class="path__grid" data-scrolly>
+      <div class="path__stage" aria-hidden="true">
+        <ol class="stepper">
+          <li class="is-cur">Soumission</li>
+          <li>Travaux</li>
+          <li>Facture</li>
+          <li>Payé</li>
+        </ol>
+        <div class="phone">
+          <div class="phone__glass">
+            <div class="screen">
+              <div class="app-top">
+                <span class="app-top__co">Rénovations<br>Boréal inc.</span>
+                <img class="app-top__wm" src="assets/img/factopex-mot-symbole.webp" width="125" height="26" alt="">
+                <span class="app-top__ct"><svg class="ic"><use href="#i-people"/></svg>Contacts</span>
+              </div>
+              <div class="scenes">
+
+                <div class="sc sc--quote is-on" data-scene="1" style="--d:2.4s">
+                  <div class="sc__bar"><span class="sc__back"><svg class="ic"><use href="#i-back"/></svg>Soumission</span><span class="swap"><span class="bub bub--grey">Brouillon</span><span class="bub bub--blue">En attente</span></span></div>
+                  <div class="sc__body">
+                    <div class="card">
+                      <div class="card__t">Salle de bain</div>
+                      <small>Marie Gagnon</small>
+                      <ul class="rows">
+                        <li class="a" style="--i:0"><span>Démolition</span><b>650,00&nbsp;$</b></li>
+                        <li class="a" style="--i:1"><span>Céramique</span><b>1&nbsp;480,00&nbsp;$</b></li>
+                        <li class="a" style="--i:2"><span>Plomberie</span><b>1&nbsp;840,00&nbsp;$</b></li>
+                      </ul>
+                      <div class="tot a" style="--i:4">
+                        <div><span>Sous-total</span><b>3&nbsp;970,00&nbsp;$</b></div>
+                        <div><span>TPS 5&nbsp;%</span><b>198,50&nbsp;$</b></div>
+                        <div><span>TVQ 9,975&nbsp;%</span><b>396,01&nbsp;$</b></div>
+                        <div class="tot__big"><span>Total</span><b data-count="4564.51" data-delay="1150">4&nbsp;564,51&nbsp;$</b></div>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="sc__cta"><span class="pbtn">Voir et envoyer</span></div>
+                </div>
+
+                <div class="sc sc--sign" data-scene="2">
+                  <div class="sc__bar"><span class="sc__back"><svg class="ic"><use href="#i-back"/></svg>S-2026-0026</span><span class="swap"><span class="bub bub--blue">En attente</span><span class="bub bub--green">Acceptée</span></span></div>
+                  <div class="sc__body">
+                    <div class="paper">
+                      <div class="paper__h">Soumission<span>S-2026-0026</span></div>
+                      <div class="paper__s">Salle de bain · Marie Gagnon</div>
+                      <div class="paper__t"><span>Total</span><span>4&nbsp;564,51&nbsp;$</span></div>
+                      <div class="sig">
+                        <svg class="sig__auto" viewBox="0 0 260 90" preserveAspectRatio="xMidYMid meet"><path pathLength="1" d="M22 58C28 30 38 16 42 40s6 30 14 2 12-16 14 14c2 14 10 4 16-6 10-16 18-14 16 2-2 12 10 10 16-2 6-10 14-10 12 2-2 10 10 8 18-4 8-12 16-10 14 4s14 8 22-6c8-12 18-6 14 8-2 8 12 6 24-10M34 74c56-6 136-8 204-4"/></svg>
+                        <canvas class="sig__pad"></canvas>
+                        <span class="sig__lab">Signature du client</span>
+                        <span class="sig__ring"></span>
+                      </div>
+                    </div>
+                  </div>
+                  <div class="sc__cta"><span class="pbtn">Faire signer</span></div>
+                </div>
+
+                <div class="sc sc--work" data-scene="3">
+                  <div class="sc__bar"><span class="sc__back"><svg class="ic"><use href="#i-back"/></svg>Salle de bain</span><span class="bub bub--brass">En cours</span></div>
+                  <div class="sc__body">
+                    <div class="card chrono a" style="--i:0"><svg class="ic"><use href="#i-timer"/></svg><div><small>Chrono</small><span class="chrono__t" data-chrono="8076">2:14:36</span></div><span class="chrono__dot">En marche</span></div>
+                    <div class="card a" style="--i:1">
+                      <div class="card__row"><b>Travaux à faire</b><small>2 sur 3 faits</small></div>
+                      <div class="bar"><i></i></div>
+                      <ul class="checks">
+                        <li class="ok" style="--i:0">Démolition</li>
+                        <li class="ok" style="--i:1">Plomberie</li>
+                        <li>Céramique</li>
+                      </ul>
+                    </div>
+                    <div class="card exp a" style="--i:2"><span class="rcpt"></span><div><b>Dépense · Céramique</b><small>Reçu lu sur le téléphone</small></div><b>412,36&nbsp;$</b></div>
+                  </div>
+                </div>
+
+                <div class="sc sc--inv" data-scene="4">
+                  <div class="sc__bar"><span class="sc__back"><svg class="ic"><use href="#i-back"/></svg>Facture</span><span class="swap"><span class="bub bub--grey">Brouillon</span><span class="bub bub--teal">Facturé</span></span></div>
+                  <div class="sc__body">
+                    <div class="paper">
+                      <div class="paper__h">Facture<span>F-2026-0026</span></div>
+                      <div class="paper__s">Salle de bain · Marie Gagnon</div>
+                      <div class="paper__l"><span>Sous-total</span><span>3&nbsp;970,00&nbsp;$</span></div>
+                      <div class="paper__l"><span>TPS 5&nbsp;%</span><span>198,50&nbsp;$</span></div>
+                      <div class="paper__l"><span>TVQ 9,975&nbsp;%</span><span>396,01&nbsp;$</span></div>
+                      <div class="paper__t"><span>Total</span><span>4&nbsp;564,51&nbsp;$</span></div>
+                      <div class="paper__n">Issue de la soumission S-2026-0026</div>
+                    </div>
+                    <svg class="ic plane"><use href="#i-plane"/></svg>
+                  </div>
+                  <div class="sc__cta"><div class="send"><span><svg class="ic"><use href="#i-mail"/></svg>Courriel</span><span><svg class="ic"><use href="#i-chat"/></svg>Texto</span><span><svg class="ic"><use href="#i-print"/></svg>Imprimer</span></div></div>
+                </div>
+
+                <div class="sc sc--paid" data-scene="5">
+                  <div class="sc__bar"><span class="sc__back"><svg class="ic"><use href="#i-back"/></svg>Salle de bain</span><span class="swap"><span class="bub bub--teal">Facturé</span><span class="bub bub--green">Payée</span></span></div>
+                  <div class="sc__body">
+                    <div class="card money a" style="--i:0">
+                      <div><b data-count="4564.51" data-delay="500">4&nbsp;564,51&nbsp;$</b> reçus sur 4&nbsp;564,51&nbsp;$</div>
+                      <div class="bar" style="--w:100%"><i></i></div>
+                    </div>
+                    <div class="paper receipt a" style="--i:2">
+                      <div class="paper__h">Reçu<span>R-2026-0026</span></div>
+                      <svg class="stamp" viewBox="0 0 60 60"><circle pathLength="1" cx="30" cy="30" r="26" transform="rotate(-90 30 30)"/><path pathLength="1" d="M18 31l8 8 16-17"/></svg>
+                      <div class="receipt__ok">Payée au complet — merci&nbsp;!</div>
+                    </div>
+                  </div>
+                  <div class="sc__cta"></div>
+                </div>
+
+                <div class="sc sc--rep" data-scene="6" style="--bd:.5s">
+                  <div class="sc__bar"><span class="sc__back"><svg class="ic"><use href="#i-back"/></svg>Rapports</span><span class="bub bub--grey">Décembre</span></div>
+                  <div class="sc__body">
+                    <div class="card rep a" style="--i:0">
+                      <div><div class="rep__l"><span>Encaissé</span><b data-count="12480" data-dec="0" data-delay="500">12&nbsp;480&nbsp;$</b></div><div class="bar" style="--w:100%;--c:#6FDB8E"><i></i></div></div>
+                      <div><div class="rep__l"><span>Dépensé</span><b data-count="3965" data-dec="0" data-delay="700">3&nbsp;965&nbsp;$</b></div><div class="bar" style="--w:32%;--c:#DCC9A0;--bd:.7s"><i></i></div></div>
+                      <div><div class="rep__l"><span>Profit</span><b data-count="8515" data-dec="0" data-delay="900">8&nbsp;515&nbsp;$</b></div><div class="bar" style="--w:68%;--c:#A9C4E4;--bd:.9s"><i></i></div></div>
+                    </div>
+                    <div class="chips a" style="--i:2"><span class="on">Mois</span><span>Trimestre</span><span>Année</span><span>Par projet</span></div>
+                    <div class="chips a" style="--i:3"><span>PDF</span><span>Tableur</span></div>
+                  </div>
+                </div>
+
+              </div>
+              <div class="app-nav"><svg class="ic"><use href="#i-home"/></svg><svg class="ic"><use href="#i-check"/></svg><span class="on"><svg class="ic"><use href="#i-doc"/></svg>Documents</span><svg class="ic"><use href="#i-gear"/></svg></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <ol class="path__steps">
+        <li class="step is-cur" data-step="1">
+          <p class="step__n">01 · Soumission</p>
+          <h3>Ta soumission, faite sur place</h3>
+          <p>Écris tes lignes avec l’aide de ta liste de prix. Les taxes se calculent, le PDF est propre, et tu l’envoies par courriel ou par texto avant de quitter le chantier.</p>
+        </li>
+        <li class="step" data-step="2">
+          <p class="step__n">02 · Signature</p>
+          <h3>Ton client signe avec son doigt</h3>
+          <p>Il signe sur ton téléphone, ou tu notes une acceptation sans signature. La soumission passe à «&nbsp;Acceptée&nbsp;».</p>
+          <button class="btn btn--line" type="button" data-sign data-again="Recommencer" hidden><svg class="ic" aria-hidden="true"><use href="#i-pen"/></svg><span>À ton tour&nbsp;: signe ici</span></button>
+          <p class="step__hint" data-sign-hint hidden>Signe dans le cadre blanc du téléphone. Rien ne quitte cette page.</p>
+        </li>
+        <li class="step" data-step="3">
+          <p class="step__n">03 · Travaux</p>
+          <h3>Le projet avance, tu le vois</h3>
+          <p>Un chrono d’un toucher, tes travaux à faire, tes notes vocales, tes photos. Photographie un reçu&nbsp;: il est lu sur le téléphone, et tu classes la dépense dans le projet.</p>
+        </li>
+        <li class="step" data-step="4">
+          <p class="step__n">04 · Facture</p>
+          <h3>La facture, en quelques touchers</h3>
+          <p>Elle part de la soumission acceptée. Envoie-la par courriel ou par texto, ou imprime-la. Les acomptes et les paiements reçus sont suivis.</p>
+        </li>
+        <li class="step" data-step="5">
+          <p class="step__n">05 · Paiement</p>
+          <h3>Payé. Le reçu est déjà fait.</h3>
+          <p>Note le paiement&nbsp;: le reçu de paiement se fait tout de suite, et la facture passe à «&nbsp;Payée&nbsp;».</p>
+        </li>
+        <li class="step" data-step="6">
+          <p class="step__n">06 · Rapports</p>
+          <h3>La fin du mois, sans casse-tête</h3>
+          <p>Tes rapports du mois, du trimestre, de l’année et par projet, en PDF ou en tableur, prêts à remettre à ton comptable.</p>
+        </li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- La bande qui défile -->
+<div class="band" aria-hidden="true" data-live>
+  <div class="band__track">
+    <div class="band__set">
+      <span>Soumissions</span><svg viewBox="0 0 218 227"><use href="#logo"/></svg>
+      <span>Changements</span><svg viewBox="0 0 218 227"><use href="#logo"/></svg>
+      <span>Bons de travail</span><svg viewBox="0 0 218 227"><use href="#logo"/></svg>
+      <span>Factures</span><svg viewBox="0 0 218 227"><use href="#logo"/></svg>
+      <span>Reçus de paiement</span><svg viewBox="0 0 218 227"><use href="#logo"/></svg>
+      <span>Notes de crédit</span><svg viewBox="0 0 218 227"><use href="#logo"/></svg>
+      <span>Heures</span><svg viewBox="0 0 218 227"><use href="#logo"/></svg>
+      <span>Dépenses</span><svg viewBox="0 0 218 227"><use href="#logo"/></svg>
+    </div>
+    <div class="band__set" aria-hidden="true">
+      <span>Soumissions</span><svg viewBox="0 0 218 227"><use href="#logo"/></svg>
+      <span>Changements</span><svg viewBox="0 0 218 227"><use href="#logo"/></svg>
+      <span>Bons de travail</span><svg viewBox="0 0 218 227"><use href="#logo"/></svg>
+      <span>Factures</span><svg viewBox="0 0 218 227"><use href="#logo"/></svg>
+      <span>Reçus de paiement</span><svg viewBox="0 0 218 227"><use href="#logo"/></svg>
+      <span>Notes de crédit</span><svg viewBox="0 0 218 227"><use href="#logo"/></svg>
+      <span>Heures</span><svg viewBox="0 0 218 227"><use href="#logo"/></svg>
+      <span>Dépenses</span><svg viewBox="0 0 218 227"><use href="#logo"/></svg>
+    </div>
+  </div>
+</div>
+
+<!-- Fonctions -->
+<section class="feats" id="fonctions">
+  <div class="wrap">
+    <header class="sec-h rv">
+      <p class="eyebrow">Fonctions</p>
+      <h2>Tout ce qu’il te&nbsp;faut, dans&nbsp;ta&nbsp;poche</h2>
+      <p class="lead">Pour les entrepreneurs solos de la construction et de la rénovation, au Canada et aux États-Unis.</p>
+    </header>
+    <div class="feats__grid">
+      <article class="feat rv" style="--i:0">
+        <div class="feat__ic"><svg class="ic" aria-hidden="true"><use href="#i-quote"/></svg></div>
+        <h3>Soumissions et factures</h3>
+        <ul>
+          <li>Soumissions, changements, bons de travail, factures et reçus de paiement, en PDF propres</li>
+          <li>Signature du client sur ton téléphone, ou acceptation sans signature</li>
+          <li>Envoi par courriel ou par texto, ou impression</li>
+          <li>Acomptes, paiements reçus, notes de crédit et remboursements</li>
+        </ul>
+      </article>
+      <article class="feat rv" style="--i:1">
+        <div class="feat__ic"><svg class="ic" aria-hidden="true"><use href="#i-project"/></svg></div>
+        <h3>Projets</h3>
+        <ul>
+          <li>Une page par projet&nbsp;: ses étapes, son horaire, son argent, ses documents</li>
+          <li>Travaux à faire et matériaux à se procurer</li>
+          <li>Notes écrites ou vocales, photos de chantier et permis</li>
+          <li>Calendrier des prochains jours et rappels sur ton téléphone</li>
+        </ul>
+      </article>
+      <article class="feat rv" style="--i:2">
+        <div class="feat__ic"><svg class="ic" aria-hidden="true"><use href="#i-timer"/></svg></div>
+        <h3>Heures et dépenses</h3>
+        <ul>
+          <li>Chrono d’un toucher, avec ses pauses</li>
+          <li>Dépenses avec la photo du reçu, lu sur le téléphone</li>
+          <li>Journal de kilométrage</li>
+          <li>Liste de prix de tes matériaux et de ta main-d’œuvre</li>
+        </ul>
+      </article>
+      <article class="feat rv" style="--i:0">
+        <div class="feat__ic"><svg class="ic" aria-hidden="true"><use href="#i-chat"/></svg></div>
+        <h3>Textos et relances</h3>
+        <ul>
+          <li>Texto prêt pour ton client, la veille des travaux ou après un changement d’horaire</li>
+          <li>Relance d’une soumission sans réponse, après 7 ou 14&nbsp;jours</li>
+          <li>Relance des factures en retard</li>
+          <li>C’est toujours toi qui envoies&nbsp;: rien ne part tout seul</li>
+        </ul>
+      </article>
+      <article class="feat rv" style="--i:1">
+        <div class="feat__ic"><svg class="ic" aria-hidden="true"><use href="#i-chart"/></svg></div>
+        <h3>Rapports et taxes</h3>
+        <ul>
+          <li>Rapports mensuels, trimestriels et annuels, et par projet</li>
+          <li>En PDF ou en tableur</li>
+          <li>Taxes du Canada par province&nbsp;: TPS, TVH, TVQ, TVP</li>
+          <li>Taxe de vente des États-Unis</li>
+        </ul>
+        <p class="feat__note">Les taux proposés sont des points de départ&nbsp;: fais-les confirmer par ton comptable.</p>
+      </article>
+      <article class="feat rv" style="--i:2">
+        <div class="feat__ic"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg></div>
+        <h3>Deux langues, deux pays</h3>
+        <ul>
+          <li>L’app en français ou en anglais</li>
+          <li>Les documents dans la langue de chaque client</li>
+          <li>Canada et États-Unis</li>
+          <li>Mode sombre ou clair</li>
+        </ul>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Tes documents, à ta couleur -->
+<section class="docs" id="documents">
+  <div class="wrap docs__in">
+    <div class="docs__txt rv">
+      <p class="eyebrow">Tes documents</p>
+      <h2>Des documents propres, à ta couleur</h2>
+      <p class="lead">Six gabarits, dix couleurs, ton logo. Touche une couleur pour voir.</p>
+      <div class="sw" role="group" aria-label="Couleur des documents" data-swatches>
+        <button type="button" style="--c:#1F1F1F" data-name="Noir" aria-label="Noir" aria-pressed="true"></button>
+        <button type="button" style="--c:#1F3A68" data-name="Marine" aria-label="Marine" aria-pressed="false"></button>
+        <button type="button" style="--c:#3E6A8A" data-name="Bleu acier" aria-label="Bleu acier" aria-pressed="false"></button>
+        <button type="button" style="--c:#6B4F7E" data-name="Prune" aria-label="Prune" aria-pressed="false"></button>
+        <button type="button" style="--c:#1F7A78" data-name="Sarcelle" aria-label="Sarcelle" aria-pressed="false"></button>
+        <button type="button" style="--c:#2E6B45" data-name="Forêt" aria-label="Forêt" aria-pressed="false"></button>
+        <button type="button" style="--c:#55606B" data-name="Ardoise" aria-label="Ardoise" aria-pressed="false"></button>
+        <button type="button" style="--c:#7A2738" data-name="Bordeaux" aria-label="Bordeaux" aria-pressed="false"></button>
+        <button type="button" style="--c:#7A5230" data-name="Noyer" aria-label="Noyer" aria-pressed="false"></button>
+        <button type="button" style="--c:#907226" data-name="Laiton" aria-label="Laiton" aria-pressed="false"></button>
+      </div>
+      <p class="sw__name">Couleur&nbsp;: <b data-swatch-name>Noir</b></p>
+      <ul class="tpl" aria-label="Les six gabarits">
+        <li>Classique</li><li>Bandeau</li><li>Bande de côté</li><li>Robuste</li><li>Épuré</li><li>Signature</li>
+      </ul>
+    </div>
+    <div class="docs__vis" aria-hidden="true">
+      <div>
+        <div class="sheet rv" data-sheet>
+          <div class="sheet__top">
+            <div class="sheet__co">Rénovations Boréal inc.<small>Laval (Québec)</small></div>
+            <div class="sheet__kind">Soumission<small>S-2026-0026</small></div>
+          </div>
+          <div class="sheet__rule"></div>
+          <div class="sheet__for">Pour<b>Marie Gagnon</b>Projet&nbsp;: Salle de bain</div>
+          <div class="sheet__th"><span>Description</span><span>Montant</span></div>
+          <div class="sheet__tr"><span>Démolition</span><span>650,00&nbsp;$</span></div>
+          <div class="sheet__tr"><span>Céramique</span><span>1&nbsp;480,00&nbsp;$</span></div>
+          <div class="sheet__tr"><span>Plomberie</span><span>1&nbsp;840,00&nbsp;$</span></div>
+          <div class="sheet__tot">
+            <div><span>Sous-total</span><span>3&nbsp;970,00&nbsp;$</span></div>
+            <div><span>TPS 5&nbsp;%</span><span>198,50&nbsp;$</span></div>
+            <div><span>TVQ 9,975&nbsp;%</span><span>396,01&nbsp;$</span></div>
+            <div class="big"><span>Total</span><span>4&nbsp;564,51&nbsp;$</span></div>
+          </div>
+          <div class="sheet__sig"><span>Signature du client</span><span>Date</span></div>
+        </div>
+        <p class="docs__cap">Illustration simplifiée d’une soumission.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Tout reste sur ton téléphone -->
+<section class="vault" id="donnees" data-live>
+  <div class="wrap vault__in">
+    <div class="vault__vis rv" aria-hidden="true">
+      <div class="out out--1" style="--i:0"><span class="out__ic"><svg class="ic"><use href="#i-user"/></svg></span>Compte</div>
+      <div class="out out--2" style="--i:1"><span class="out__ic"><svg class="ic"><use href="#i-server"/></svg></span>Serveur</div>
+      <div class="out out--3" style="--i:2"><span class="out__ic"><svg class="ic"><use href="#i-ad"/></svg></span>Pub</div>
+      <div class="safe">
+        <div class="safe__in">
+          <div class="mote" style="--tx:7.3s;--ty:5.1s;--dx:-1.2s;--dy:-3.4s;--sx:8;--sy:14"><span><svg class="ic"><use href="#i-doc"/></svg></span></div>
+          <div class="mote" style="--tx:5.9s;--ty:8.3s;--dx:-4.1s;--dy:-.6s;--sx:112;--sy:20"><span><svg class="ic"><use href="#i-user"/></svg></span></div>
+          <div class="mote" style="--tx:9.1s;--ty:6.7s;--dx:-6.5s;--dy:-5.2s;--sx:60;--sy:64"><span><svg class="ic"><use href="#i-dollar"/></svg></span></div>
+          <div class="mote" style="--tx:6.4s;--ty:9.4s;--dx:-2.8s;--dy:-7.7s;--sx:16;--sy:112"><span><svg class="ic"><use href="#i-camera"/></svg></span></div>
+          <div class="mote" style="--tx:8.2s;--ty:5.6s;--dx:-7.3s;--dy:-2.1s;--sx:118;--sy:98"><span><svg class="ic"><use href="#i-clock"/></svg></span></div>
+          <div class="mote" style="--tx:10.3s;--ty:7.9s;--dx:-3.9s;--dy:-6.3s;--sx:10;--sy:250"><span><svg class="ic"><use href="#i-receipt"/></svg></span></div>
+          <div class="mote" style="--tx:5.3s;--ty:10.1s;--dx:-.9s;--dy:-8.8s;--sx:116;--sy:232"><span><svg class="ic"><use href="#i-pen"/></svg></span></div>
+          <div class="mote" style="--tx:7.8s;--ty:6.1s;--dx:-5.6s;--dy:-4.4s;--sx:62;--sy:284"><span><svg class="ic"><use href="#i-doc"/></svg></span></div>
+          <div class="mote" style="--tx:9.7s;--ty:8.8s;--dx:-8.4s;--dy:-1.5s;--sx:20;--sy:316"><span><svg class="ic"><use href="#i-note"/></svg></span></div>
+          <div class="mote" style="--tx:6.9s;--ty:7.2s;--dx:-2.2s;--dy:-9.3s;--sx:114;--sy:310"><span><svg class="ic"><use href="#i-dollar"/></svg></span></div>
+        </div>
+        <svg class="safe__logo" viewBox="0 0 218 227"><use href="#logo"/></svg>
+      </div>
+    </div>
+    <div class="vault__txt">
+      <div class="rv">
+        <p class="eyebrow">Tes données</p>
+        <h2>Tout reste sur ton téléphone</h2>
+        <p class="lead">Tes clients, tes prix, tes documents&nbsp;: c’est à toi. FactOpex ne reçoit pas tes données et ne les voit pas.</p>
+      </div>
+      <ul class="zeros rv">
+        <li><b>0</b>compte à créer</li>
+        <li><b>0</b>serveur pour tes données</li>
+        <li><b>0</b>publicité</li>
+      </ul>
+      <ul class="ticks rv">
+        <li>Sauvegarde automatique dans un dossier de ton téléphone</li>
+        <li>Sauvegarde complète à envoyer où tu veux</li>
+        <li>Verrouillage avec l’empreinte, le visage ou le NIP du téléphone</li>
+        <li>Sans abonnement, tes données ne sont jamais bloquées ni effacées</li>
+      </ul>
+      <p class="note rv">Une seule chose sort du téléphone&nbsp;: la vérification de ton abonnement, par Google Play et un service de gestion des abonnements. Les détails sont dans la <a href="confidentialite/#fr">politique de confidentialité</a>.</p>
+      <p class="note rv">Ce site fait pareil&nbsp;: aucun témoin (cookie), aucun outil de suivi, et rien ne se charge d’un autre site.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Prix -->
+<section class="price" id="prix">
+  <div class="wrap">
+    <header class="sec-h sec-h--mid rv">
+      <p class="eyebrow eyebrow--mid">Prix</p>
+      <h2>Un seul forfait, tout est dedans</h2>
+      <p class="lead">Essaie FactOpex gratuitement pendant 14&nbsp;jours. Ensuite, c’est par mois ou par année.</p>
+    </header>
+    <div class="price__card rv" data-price data-live>
+      <div class="segs">
+        <div class="seg" role="group" aria-label="Pays">
+          <button type="button" data-country="ca" aria-pressed="true">Canada</button>
+          <button type="button" data-country="us" aria-pressed="false">États-Unis</button>
+        </div>
+        <div class="seg" role="group" aria-label="Période">
+          <button type="button" data-plan="m" aria-pressed="true">Par mois</button>
+          <button type="button" data-plan="y" aria-pressed="false">Par année<em>2 mois gratuits</em></button>
+        </div>
+      </div>
+      <p class="price__big" aria-live="polite">
+        <span class="price__num" data-num data-ca-m="6,79&nbsp;$" data-ca-y="67,90&nbsp;$" data-us-m="4,89&nbsp;$&nbsp;US" data-us-y="48,90&nbsp;$&nbsp;US"><span>6,79&nbsp;$</span></span>
+        <span class="price__per" data-per data-m="par mois" data-y="par année">par mois</span>
+      </p>
+      <p class="price__save" data-save data-ca-m="ou 67,90&nbsp;$ par année&nbsp;: 2 mois gratuits" data-ca-y="2 mois gratuits&nbsp;: 10 fois le prix du mois" data-us-m="ou 48,90&nbsp;$&nbsp;US par année&nbsp;: 2 mois gratuits" data-us-y="2 mois gratuits&nbsp;: 10 fois le prix du mois">ou 67,90&nbsp;$ par année&nbsp;: 2 mois gratuits</p>
+      <p class="price__trial"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg>Essai gratuit de 14&nbsp;jours</p>
+      <ul class="ticks">
+        <li>Toutes les fonctions, dans un seul forfait</li>
+        <li>Abonnement géré par Google Play&nbsp;: annule quand tu veux</li>
+        <li>Sans abonnement, FactOpex passe en lecture seule&nbsp;: tu peux toujours voir, chercher, partager, sauvegarder et exporter</li>
+      </ul>
+      <p class="price__all">Canada&nbsp;: 6,79&nbsp;$ par mois ou 67,90&nbsp;$ par année. États-Unis&nbsp;: 4,89&nbsp;$&nbsp;US par mois ou 48,90&nbsp;$&nbsp;US par année. Le prix exact de ton pays s’affiche dans Google Play avant l’achat.</p>
+    </div>
+  </div>
+</section>
+
+<!-- Questions -->
+<section class="faq" id="questions">
+  <div class="wrap">
+    <header class="sec-h sec-h--mid rv">
+      <p class="eyebrow eyebrow--mid">Questions</p>
+      <h2>Questions et réponses</h2>
+    </header>
+    <div class="faq__list rv">
+      <details class="qa">
+        <summary>Est-ce que mes données vont dans un nuage&nbsp;?</summary>
+        <div class="qa__a"><p>Non. Tes clients, tes documents, tes dépenses, tes heures et tes photos restent sur ton téléphone. FactOpex ne les reçoit pas et ne les voit pas.</p><p>Tes sauvegardes vont où tu les envoies&nbsp;: un dossier du téléphone, ou le service de ton choix.</p></div>
+      </details>
+      <details class="qa">
+        <summary>Est-ce qu’il faut créer un compte&nbsp;?</summary>
+        <div class="qa__a"><p>Non. Aucun compte, aucun mot de passe. Tu installes l’app et tu commences.</p></div>
+      </details>
+      <details class="qa">
+        <summary>Qu’est-ce qui arrive après les 14&nbsp;jours d’essai&nbsp;?</summary>
+        <div class="qa__a"><p>Tu choisis l’abonnement par mois ou par année. Il est géré par Google Play, et tu peux l’annuler quand tu veux dans Google Play.</p><p>Sans abonnement, FactOpex passe en lecture seule&nbsp;: tu peux toujours voir, chercher, partager, imprimer, sauvegarder et exporter. Tes données ne sont jamais bloquées ni effacées.</p></div>
+      </details>
+      <details class="qa">
+        <summary>Et si je change de téléphone&nbsp;?</summary>
+        <div class="qa__a"><p>Fais une sauvegarde complète et envoie-la où tu veux. Sur le nouveau téléphone, choisis «&nbsp;J’avais déjà FactOpex&nbsp;»&nbsp;: l’app revient comme elle était.</p><p>Attention&nbsp;: comme tout reste sur ton téléphone, personne ne peut récupérer des données perdues sans sauvegarde. Même pas nous.</p></div>
+      </details>
+      <details class="qa">
+        <summary>Mon client a-t-il besoin de l’app&nbsp;?</summary>
+        <div class="qa__a"><p>Non. Il reçoit un PDF par courriel ou par texto, ou une copie imprimée. Pour accepter, il signe avec son doigt sur ton téléphone.</p></div>
+      </details>
+      <details class="qa">
+        <summary>Quelles taxes sont prises en charge&nbsp;?</summary>
+        <div class="qa__a"><p>Les taxes du Canada par province (TPS, TVH, TVQ, TVP) et la taxe de vente des États-Unis.</p><p>Les taux proposés sont des points de départ&nbsp;: fais-les confirmer par ton comptable. FactOpex ne donne aucun conseil fiscal, comptable ou juridique.</p></div>
+      </details>
+      <details class="qa">
+        <summary>En quelle langue sont mes documents&nbsp;?</summary>
+        <div class="qa__a"><p>En français ou en anglais. Tu choisis la langue de l’app, et chaque client peut avoir la sienne pour ses documents.</p></div>
+      </details>
+      <details class="qa">
+        <summary>Est-ce que ça existe pour iPhone&nbsp;?</summary>
+        <div class="qa__a"><p>Pas pour l’instant. FactOpex sort d’abord sur Android, dans Google Play.</p></div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- Bientôt -->
+<section class="soon" id="bientot">
+  <div class="soon__glow" aria-hidden="true"></div>
+  <div class="wrap">
+    <svg class="soon__logo rv" viewBox="0 0 218 227" aria-hidden="true">
+      <path class="h" pathLength="1" d="M108.5,203 L56,203 A35,35 0 0 1 21,168 L21,81 L109,23.8 L197,81 L197,153.5" fill="none" stroke="url(#g-champ)" stroke-width="30" stroke-miterlimit="4"/>
+      <rect class="l" style="--i:0" x="58.5" y="94.5" width="99" height="15" rx="5" fill="url(#g-lignes)"/>
+      <rect class="l" style="--i:1" x="58.5" y="122.5" width="99" height="15" rx="5" fill="url(#g-lignes)"/>
+      <rect class="l" style="--i:2" x="58.5" y="150.5" width="60" height="15" rx="5" fill="url(#g-lignes)"/>
+      <path class="c" d="M212.5,154 L158,154 A35,35 0 0 0 123,189 L123,223 Z" fill="url(#g-coin)"/>
+    </svg>
+    <h2 class="rv">Bientôt sur Google Play</h2>
+    <p class="rv">FactOpex arrive sur Android. Une question en attendant&nbsp;? Écris-nous.</p>
+    <a class="btn btn--fill rv" href="mailto:support@factopex.com"><svg class="ic" aria-hidden="true"><use href="#i-mail"/></svg>support@factopex.com</a>
+  </div>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <div class="foot__brand">
+      <img src="assets/img/factopex-mot-symbole.webp" width="144" height="30" alt="FactOpex" loading="lazy">
+      <p>La secrétaire de poche des entrepreneurs.</p>
+    </div>
+    <nav class="foot__links" aria-label="Pages légales">
+      <a href="conditions/#fr">Conditions d’utilisation</a>
+      <a href="confidentialite/#fr">Politique de confidentialité</a>
+    </nav>
+    <div class="foot__links">
+      <a href="mailto:support@factopex.com">support@factopex.com</a>
+      <a href="en/" hreflang="en" lang="en">English</a>
+    </div>
+    <div class="foot__legal">
+      <p>© 2026 SGyB Apps, Laval (Québec).</p>
+      <p>Responsable de la protection des renseignements personnels&nbsp;: le propriétaire de FactOpex — <a href="mailto:support@factopex.com">support@factopex.com</a></p>
+      <p>Google Play est une marque de commerce de Google LLC.</p>
+    </div>
+  </div>
+</footer>
+</body>
+</html>
