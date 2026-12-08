@@ -478,6 +478,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .price__per{font:600 20px/1 var(--body);color:var(--muted)}
 .price__trial{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px auto 0;padding:11px 16px;width:fit-content;max-width:100%;border-radius:12px;background:rgba(111,219,142,.1);border:1px solid rgba(111,219,142,.5);font:600 17px/1.2 var(--body);color:var(--s-green)}
 .price__save{min-height:22px;margin-top:10px;text-align:center;font:600 15px/1.4 var(--body);color:var(--champ)}
+.price__tax{margin-top:4px;text-align:center;font:400 14px/1.4 var(--body);color:var(--muted)}
 .price .ticks{margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.1)}
 .price__all{margin-top:20px;font-size:15px;line-height:1.5;color:var(--muted)}
 
