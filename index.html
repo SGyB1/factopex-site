@@ -451,7 +451,17 @@
     <div class="docs__txt rv">
       <p class="eyebrow">Tes documents</p>
       <h2>Des documents propres, à ta couleur</h2>
-      <p class="lead">Six gabarits, dix couleurs, ton logo. Touche une couleur pour voir.</p>
+      <p class="lead">Six gabarits, dix couleurs, ton logo. Touche un gabarit et une couleur pour voir.</p>
+      <p class="pick">Gabarit</p>
+      <div class="tpl" role="group" aria-label="Gabarit des documents" data-templates>
+        <button type="button" data-tpl="classique" aria-pressed="true">Classique</button>
+        <button type="button" data-tpl="bloc" aria-pressed="false">Bandeau</button>
+        <button type="button" data-tpl="cote" aria-pressed="false">Bande de côté</button>
+        <button type="button" data-tpl="robuste" aria-pressed="false">Robuste</button>
+        <button type="button" data-tpl="epure" aria-pressed="false">Épuré</button>
+        <button type="button" data-tpl="signature" aria-pressed="false">Signature</button>
+      </div>
+      <p class="pick">Couleur&nbsp;: <b data-swatch-name>Noir</b></p>
       <div class="sw" role="group" aria-label="Couleur des documents" data-swatches>
         <button type="button" style="--c:#1F1F1F" data-name="Noir" aria-label="Noir" aria-pressed="true"></button>
         <button type="button" style="--c:#1F3A68" data-name="Marine" aria-label="Marine" aria-pressed="false"></button>
@@ -464,20 +474,22 @@
         <button type="button" style="--c:#7A5230" data-name="Noyer" aria-label="Noyer" aria-pressed="false"></button>
         <button type="button" style="--c:#907226" data-name="Laiton" aria-label="Laiton" aria-pressed="false"></button>
       </div>
-      <p class="sw__name">Couleur&nbsp;: <b data-swatch-name>Noir</b></p>
-      <ul class="tpl" aria-label="Les six gabarits">
-        <li>Classique</li><li>Bandeau</li><li>Bande de côté</li><li>Robuste</li><li>Épuré</li><li>Signature</li>
-      </ul>
     </div>
     <div class="docs__vis" aria-hidden="true">
       <div>
-        <div class="sheet rv" data-sheet>
-          <div class="sheet__top">
-            <div class="sheet__co">Rénovations Boréal inc.<small>Laval (Québec)</small></div>
+        <div class="sheet rv" data-sheet data-tpl="classique">
+          <div class="sheet__head">
+            <div class="sheet__id">
+              <span class="sheet__logo"><svg viewBox="0 0 24 24"><path d="M12 2l5 7h-2.6l4.1 6h-3l4 6h-6.4v2h-2.2v-2H4.5l4-6h-3l4.1-6H7z"/></svg></span>
+              <div class="sheet__co">Rénovations Boréal inc.<small>Laval (Québec)</small></div>
+            </div>
             <div class="sheet__kind">Soumission<small>S-2026-0026</small></div>
           </div>
           <div class="sheet__rule"></div>
-          <div class="sheet__for">Pour<b>Marie Gagnon</b>Projet&nbsp;: Salle de bain</div>
+          <div class="sheet__info">
+            <div><span>Pour</span><b>Marie Gagnon</b></div>
+            <div><span>Projet</span><b>Salle de bain</b></div>
+          </div>
           <div class="sheet__th"><span>Description</span><span>Montant</span></div>
           <div class="sheet__tr"><span>Démolition</span><span>650,00&nbsp;$</span></div>
           <div class="sheet__tr"><span>Céramique</span><span>1&nbsp;480,00&nbsp;$</span></div>

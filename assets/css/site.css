@@ -392,37 +392,137 @@ ul,ol{margin:0;padding:0;list-style:none}
 .docs .eyebrow::after{background:rgba(122,94,30,.45)}
 .docs__in{display:grid;gap:44px;align-items:center}
 .docs .lead{color:var(--muted-dark)}
-.sw{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px;max-width:340px}
-.sw button{position:relative;width:44px;height:44px;padding:0;border-radius:12px;border:1px solid var(--line-light);background:#fff}
-.sw button::before{content:"";position:absolute;inset:7px;border-radius:50%;background:var(--c)}
+.pick{margin-top:24px;font:600 16px/1.2 var(--body);color:var(--muted-dark)}
+.pick b{color:var(--ink-dark)}
+/* Le gabarit : 2 colonnes de 3 au téléphone, 3 colonnes de 2 ensuite (jamais un bouton seul sur sa rangée). */
+.tpl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:10px;max-width:420px}
+.tpl button{min-height:44px;padding:6px 8px;border-radius:12px;border:1px solid #B39668;background:var(--cream-2);font:600 15px/1.15 var(--body);color:#5E4712;transition:background .25s,color .25s,border-color .25s}
+.tpl button[aria-pressed="true"]{background:var(--ink-dark);border-color:var(--ink-dark);color:#fff}
+@media (min-width:480px){.tpl{grid-template-columns:repeat(3,minmax(0,1fr))}}
+/* La couleur : 10 pastilles, toujours 2 rangées de 5. */
+.sw{display:grid;grid-template-columns:repeat(5,minmax(0,44px));gap:clamp(6px,2.4vw,10px);margin-top:10px}
+.sw button{position:relative;width:100%;aspect-ratio:1;padding:0;border-radius:12px;border:1px solid var(--line-light);background:#fff}
+.sw button::before{content:"";position:absolute;inset:16%;border-radius:50%;background:var(--c)}
 .sw button[aria-pressed="true"]{border-color:var(--ink-dark);box-shadow:0 0 0 2px var(--ink-dark)}
-.sw__name{margin-top:14px;font:600 16px/1.2 var(--body);color:var(--muted-dark)}
-.sw__name b{color:var(--ink-dark)}
-.tpl{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
-.tpl li{padding:8px 13px;border-radius:99px;border:1px solid #B39668;font:600 14px/1 var(--body);color:#5E4712;background:var(--cream-2)}
 .docs__vis{position:relative;display:grid;place-items:center;perspective:1400px;padding:10px 0}
-.sheet{--acc:#1F1F1F;position:relative;width:min(100%,400px);aspect-ratio:8.5/11;display:flex;flex-direction:column;padding:7% 7.5% 6%;background:#fff;color:#1F2624;border-radius:4px;box-shadow:0 30px 60px rgba(22,24,28,.22),0 2px 6px rgba(22,24,28,.12);font-size:clamp(9px,2.5vw,11.5px);line-height:1.35;transform:rotateY(-9deg) rotateX(4deg) rotate(1.2deg);transition:transform 1.1s var(--ease),opacity .7s}
+.docs__vis>div{width:100%}
+
+/* La feuille : le gabarit « Classique » d'abord, puis ce que chaque autre gabarit change. La couleur choisie est --acc. */
+.sheet{--acc:#1F1F1F;--mx:7.5%;--si:#1F2624;--sg:#59605e;position:relative;width:min(100%,400px);margin-inline:auto;aspect-ratio:8.5/11;display:flex;flex-direction:column;overflow:hidden;background:#fff;color:var(--si);border-radius:4px;box-shadow:0 30px 60px rgba(22,24,28,.22),0 2px 6px rgba(22,24,28,.12);font-size:clamp(8px,2.5vw,11.5px);line-height:1.35;transform:rotateY(-9deg) rotateX(4deg) rotate(1.2deg);transition:transform 1.1s var(--ease),opacity .7s}
 .js .sheet.rv{transform:rotateY(-28deg) rotateX(14deg) rotate(5deg) translateY(40px)}
 .js .sheet.rv.in{transform:rotateY(-9deg) rotateX(4deg) rotate(1.2deg)}
 .sheet *{transition:color .45s,background-color .45s,border-color .45s}
-.sheet__top{display:flex;justify-content:space-between;align-items:flex-start;gap:1em}
-.sheet__co{font:700 1.7em/1.05 var(--display);letter-spacing:.01em}
-.sheet__co small{display:block;margin-top:.35em;font:400 .58em/1.3 var(--body);color:#59605e;letter-spacing:0}
-.sheet__kind{text-align:right;font:700 2.2em/1 var(--display);letter-spacing:.04em;text-transform:uppercase;color:var(--acc)}
-.sheet__kind small{display:block;margin-top:.35em;font:600 .45em/1.2 var(--body);letter-spacing:0;color:#59605e;text-transform:none}
-.sheet__rule{height:3px;margin:1.3em 0 1.1em;background:var(--acc)}
-.sheet__for{font-size:1em;color:#59605e}
-.sheet__for b{display:block;font-size:1.2em;color:#1F2624}
+.sheet>*{flex:none;margin-inline:var(--mx);transition:opacity .16s,color .45s,background-color .45s,border-color .45s}
+.sheet.is-out>*{opacity:0}
+.sheet.is-snap *{transition:none!important}
+.sheet__head{display:flex;justify-content:space-between;align-items:flex-start;gap:.9em;margin-top:7%}
+.sheet__id{display:flex;align-items:center;gap:.6em;min-width:0}
+.sheet__logo{flex:none;display:block;width:2.5em;height:2.5em;border-radius:.15em;color:#1F3A4D}
+.sheet__logo svg{display:block;width:100%;height:100%;fill:currentColor}
+.sheet__co{font:600 1.15em/1.15 var(--body)}
+.sheet__co small{display:block;margin-top:.3em;font:400 .7em/1.3 var(--body);letter-spacing:0;text-transform:none;color:var(--sg)}
+.sheet__kind{flex:none;text-align:right;font:400 1.7em/1 var(--body);letter-spacing:.03em;text-transform:uppercase;color:var(--acc)}
+.sheet__kind small{display:block;margin-top:.4em;font:600 .5em/1.2 var(--body);letter-spacing:0;text-transform:none;color:var(--sg)}
+.sheet__rule{height:.14em;margin-top:1em;background:var(--acc)}
+.sheet__info{display:grid;grid-template-columns:1.2fr 1fr;gap:5%;margin-top:1em}
+.sheet__info span{display:block;font:600 .72em/1.4 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--sg)}
+.sheet__info b{display:block;font-size:1.12em;font-weight:600}
 .sheet__th,.sheet__tr{display:flex;justify-content:space-between;gap:1em;padding:.5em .7em}
-.sheet__th{margin-top:1.3em;background:var(--acc);color:#fff;font:600 .9em/1.2 var(--body);letter-spacing:.08em;text-transform:uppercase}
-.sheet__tr{border-bottom:1px solid #e4e1da;font-size:1.05em}
-.sheet__tot{margin:1em 0 0;align-self:flex-end;width:62%}
-.sheet__tot div{display:flex;justify-content:space-between;padding:.22em .7em;font-size:1.05em}
-.sheet__tot .big{margin-top:.4em;padding:.5em .7em;border-top:2px solid var(--acc);font:700 1.7em/1 var(--display);color:var(--acc)}
-.sheet__sig{margin-top:auto;padding-top:2.4em;display:flex;justify-content:space-between;gap:8%;font-size:.9em;color:#77706a}
+.sheet__th{margin-top:1.4em;background:#ECEEEC;font:600 .78em/1.2 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--sg)}
+.sheet__tr{border-bottom:1px solid #DCDAD4;font-size:1.05em}
+.sheet__tot{align-self:flex-end;width:52%;margin-top:.9em}
+.sheet__tot div{display:flex;justify-content:space-between;align-items:baseline;gap:.6em;padding:.2em .7em;font-size:1.05em}
+.sheet__tot .big{margin-top:.4em;padding:.5em .7em;background:#ECEEEC;font:600 1.3em/1 var(--body)}
+.sheet__sig{display:flex;gap:8%;margin-top:auto;margin-bottom:6%;padding-top:1.4em;font-size:.9em;color:#77706a}
 .sheet__sig span{flex:1;padding-top:.5em;border-top:1px solid #9A948A}
+/* Les ornements de coin de « Signature » (le même gris doré pour toutes les couleurs). */
+.sheet::before,.sheet::after{content:"";position:absolute;left:3%;top:2.3%;width:6%;aspect-ratio:1;opacity:0;transition:opacity .3s;--o:#C7B88F;background:linear-gradient(var(--o),var(--o)) 0 0/100% 1px no-repeat,linear-gradient(var(--o),var(--o)) 0 0/1px 100% no-repeat,linear-gradient(var(--o),var(--o)) .32em .32em/calc(100% - .32em) 1px no-repeat,linear-gradient(var(--o),var(--o)) .32em .32em/1px calc(100% - .32em) no-repeat}
+.sheet::after{left:auto;top:auto;right:3%;bottom:2.3%;transform:rotate(180deg)}
+
+/* Bandeau : un grand bandeau de couleur, des cartes pâles, les titres du tableau et le total pleins. */
+.sheet[data-tpl="bloc"] .sheet__head{align-items:center;margin:0;padding:6.5% var(--mx) 5.5%;background:var(--acc);color:#fff}
+.sheet[data-tpl="bloc"] .sheet__logo,.sheet[data-tpl="cote"] .sheet__logo{padding:.22em;background:#fff}
+.sheet[data-tpl="bloc"] .sheet__co small,.sheet[data-tpl="bloc"] .sheet__kind small{color:#fff;opacity:.88}
+.sheet[data-tpl="bloc"] .sheet__kind{font-weight:600;color:#fff}
+.sheet[data-tpl="bloc"] .sheet__rule{display:none}
+.sheet[data-tpl="bloc"] .sheet__info{gap:4%;margin-top:1.3em}
+.sheet[data-tpl="bloc"] .sheet__info div{padding:.45em .7em .5em;border-left:.26em solid var(--acc);background:#F1EFEA}
+.sheet[data-tpl="bloc"] .sheet__th,.sheet[data-tpl="robuste"] .sheet__th{margin-top:1.3em;background:var(--acc);color:#fff}
+.sheet[data-tpl="bloc"] .sheet__tr,.sheet[data-tpl="robuste"] .sheet__tr{border-bottom:0}
+.sheet[data-tpl="bloc"] .sheet__tr:nth-of-type(even),.sheet[data-tpl="robuste"] .sheet__tr:nth-of-type(even){background:#F2F2EF}
+.sheet[data-tpl="bloc"] .sheet__tr span:last-child,.sheet[data-tpl="robuste"] .sheet__tr span:last-child{font-weight:600}
+.sheet[data-tpl="bloc"] .sheet__tot .big,.sheet[data-tpl="cote"] .sheet__tot .big{background:var(--acc);color:#fff;font-size:1.15em;letter-spacing:.03em;text-transform:uppercase}
+.sheet[data-tpl="bloc"] .sheet__sig{gap:5%;padding-top:1em}
+.sheet[data-tpl="bloc"] .sheet__sig span{padding:.45em .6em 1.5em;border:1px solid #CFCDC6;border-top:.2em solid var(--si)}
+
+/* Bande de côté : une bande de couleur à gauche, avec le logo et le nom ; le document à sa droite. */
+.sheet[data-tpl="cote"]{--mx:6%}
+.sheet[data-tpl="cote"]>*{margin-left:29%}
+.sheet[data-tpl="cote"] .sheet__head{display:block}
+.sheet[data-tpl="cote"] .sheet__id{position:absolute;left:0;top:0;bottom:0;width:24%;flex-direction:column;align-items:flex-start;gap:.9em;padding:7% 2% 0 2.4%;background:var(--acc);color:#fff}
+.sheet[data-tpl="cote"] .sheet__logo{width:100%;height:auto;aspect-ratio:3/2}
+.sheet[data-tpl="cote"] .sheet__co{font-size:.84em;line-height:1.2}
+.sheet[data-tpl="cote"] .sheet__co small{margin-top:.9em;padding-top:.9em;background:linear-gradient(#fff,#fff) 0 0/1.6em .16em no-repeat;font-size:.8em;color:#fff;opacity:.9}
+.sheet[data-tpl="cote"] .sheet__kind{text-align:left;font-weight:600}
+.sheet[data-tpl="cote"] .sheet__kind small{color:var(--si)}
+.sheet[data-tpl="cote"] .sheet__info span{color:var(--acc)}
+.sheet[data-tpl="cote"] .sheet__th{background:#ECEEEC;background:color-mix(in srgb,var(--acc) 13%,#fff);color:var(--si)}
+.sheet[data-tpl="cote"] .sheet__tot{width:46%}
+
+/* Robuste : un en-tête fort, des titres gros et gras, des cases à onglet, le bloc des totaux plein. */
+.sheet[data-tpl="robuste"] .sheet__head{align-items:center}
+.sheet[data-tpl="robuste"] .sheet__co{font:700 1.4em/1 var(--display);letter-spacing:.01em;text-transform:uppercase}
+.sheet[data-tpl="robuste"] .sheet__co small{font-size:.57em}
+.sheet[data-tpl="robuste"] .sheet__kind{font:700 2.5em/.86 var(--display);letter-spacing:.01em}
+.sheet[data-tpl="robuste"] .sheet__kind small{margin-top:.3em;font-size:.36em;color:var(--si)}
+.sheet[data-tpl="robuste"] .sheet__rule{height:.42em;margin-top:.7em}
+.sheet[data-tpl="robuste"] .sheet__info{grid-template-columns:1.5fr 1fr;gap:3%;margin-top:.7em}
+.sheet[data-tpl="robuste"] .sheet__info div{padding-bottom:.4em;border:.18em solid var(--acc)}
+.sheet[data-tpl="robuste"] .sheet__info span{display:table;margin-bottom:.25em;padding:.1em .8em .15em;background:var(--acc);color:#fff}
+.sheet[data-tpl="robuste"] .sheet__info b{padding:0 .5em}
+.sheet[data-tpl="robuste"] .sheet__th{margin-top:1em;font:700 1em/1.1 var(--display);letter-spacing:.06em}
+.sheet[data-tpl="robuste"] .sheet__tot{padding:.35em 0 0;background:var(--acc);color:#fff}
+.sheet[data-tpl="robuste"] .sheet__tot .big{margin-top:.3em;border-top:1px solid rgba(255,255,255,.55);background:none;font:700 1.7em/1 var(--display);letter-spacing:.02em;text-transform:uppercase}
+.sheet[data-tpl="robuste"] .sheet__sig{padding-top:1em;font:700 1.05em/1.2 var(--display);letter-spacing:.04em;text-transform:uppercase;color:var(--si)}
+.sheet[data-tpl="robuste"] .sheet__sig span{border-top:.2em solid var(--si)}
+
+/* Épuré : moderne, beaucoup de blanc, des traits fins ; la couleur sur le numéro et le total seulement. */
+.sheet[data-tpl="epure"],.sheet[data-tpl="signature"]{--mx:9%}
+.sheet[data-tpl="epure"] .sheet__head{margin-top:8%}
+.sheet[data-tpl="epure"] .sheet__co{font-size:1em}
+.sheet[data-tpl="epure"] .sheet__kind{margin-right:-.2em;font-size:1.5em;letter-spacing:.2em;color:#6A706E}
+.sheet[data-tpl="epure"] .sheet__kind small{margin-right:.4em;letter-spacing:.04em;color:var(--acc)}
+.sheet[data-tpl="epure"] .sheet__rule{height:1px;margin-top:1.3em;background:#D4D2CC}
+.sheet[data-tpl="epure"] .sheet__info{margin-top:1.3em}
+.sheet[data-tpl="epure"] .sheet__info span,.sheet[data-tpl="epure"] .sheet__th{font-weight:400;letter-spacing:.16em;color:#7C8280}
+.sheet[data-tpl="epure"] .sheet__th{margin-top:1.8em;padding:.5em 0;border-bottom:1px solid #D4D2CC;background:none}
+.sheet[data-tpl="epure"] .sheet__tr,.sheet[data-tpl="signature"] .sheet__tr{padding:.6em 0;border-color:#E4E2DC}
+.sheet[data-tpl="epure"] .sheet__tot div,.sheet[data-tpl="signature"] .sheet__tot div{padding-inline:0}
+.sheet[data-tpl="epure"] .sheet__tot .big,.sheet[data-tpl="signature"] .sheet__tot .big{margin-top:.5em;padding:.6em 0 0;border-top:1px solid #D4D2CC;background:none}
+.sheet[data-tpl="epure"] .sheet__tot .big span:last-child,.sheet[data-tpl="signature"] .sheet__tot .big span:last-child{color:var(--acc)}
+.sheet[data-tpl="signature"] .sheet__tr{padding-block:.45em}
+.sheet[data-tpl="signature"] .sheet__tot{margin-top:.7em}
+.sheet[data-tpl="signature"] .sheet__sig{padding-top:1em}
+.sheet[data-tpl="epure"] .sheet__sig span{border-color:var(--si)}
+
+/* Signature : le logo centré, le titre à empattements, des filets fins de couleur, des ornements aux coins. */
+.sheet[data-tpl="signature"]::before,.sheet[data-tpl="signature"]::after{opacity:1}
+.sheet[data-tpl="signature"] .sheet__head{flex-direction:column;align-items:center;gap:0;margin-top:5%;text-align:center}
+.sheet[data-tpl="signature"] .sheet__id{flex-direction:column;gap:.35em}
+.sheet[data-tpl="signature"] .sheet__logo{width:2.2em;height:2.2em}
+.sheet[data-tpl="signature"] .sheet__co{font-size:.92em;letter-spacing:.14em;text-transform:uppercase}
+.sheet[data-tpl="signature"] .sheet__co small{margin-top:.2em}
+.sheet[data-tpl="signature"] .sheet__kind{margin-right:-.22em;text-align:center;font:400 1.45em/1 "Didot","Bodoni MT","Noto Serif Display",Georgia,"Times New Roman",serif;letter-spacing:.22em;color:var(--si)}
+.sheet[data-tpl="signature"] .sheet__kind::before{content:"";display:block;width:6.4em;height:.3em;margin:.4em auto .42em;background:radial-gradient(circle at center,var(--si) 0 .1em,transparent .13em),linear-gradient(90deg,var(--si) 0 43%,transparent 43% 57%,var(--si) 57%) center/100% 1px no-repeat}
+.sheet[data-tpl="signature"] .sheet__kind small{margin-top:.5em;font-size:.52em;letter-spacing:.14em;color:var(--acc)}
+.sheet[data-tpl="signature"] .sheet__rule{height:.1em;margin-top:.8em}
+.sheet[data-tpl="signature"] .sheet__info{margin-top:0;padding:.5em 0 .55em;border-bottom:.1em solid var(--acc)}
+.sheet[data-tpl="signature"] .sheet__info span,.sheet[data-tpl="signature"] .sheet__th{letter-spacing:.14em;color:var(--acc)}
+.sheet[data-tpl="signature"] .sheet__th{margin-top:.8em;padding:.4em 0;border-bottom:.14em solid var(--acc);background:none}
+.sheet[data-tpl="signature"] .sheet__tot .big{border-color:var(--si)}
+.sheet[data-tpl="signature"] .sheet__tot .big span:first-child{font-size:.62em;letter-spacing:.16em;text-transform:uppercase}
 .docs__cap{margin-top:18px;text-align:center;font-size:14px;color:var(--muted-dark)}
-@media (min-width:900px){.docs__in{grid-template-columns:1fr 1fr;gap:64px}.sw{max-width:none}.sheet{width:min(100%,470px);font-size:13.5px}}
+@media (min-width:900px){.docs__in{grid-template-columns:1fr 1fr;gap:64px}.sheet{width:min(100%,470px);font-size:13.5px}}
 
 /* ---------- Tout reste sur ton téléphone ---------- */
 .vault{position:relative;padding:var(--sec) 0;background:radial-gradient(90% 70% at 22% 46%,rgba(var(--steel-rgb),.09),transparent 70%),var(--box);overflow:hidden}

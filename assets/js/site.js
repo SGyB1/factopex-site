@@ -185,32 +185,65 @@
     }
   }
 
-  /* ---- 6. La couleur des documents ---- */
-  const sw = $('[data-swatches]');
+  /* ---- 6. Le gabarit et la couleur des documents : les deux choix se combinent ---- */
   const sheet = $('[data-sheet]');
-  if (sw && sheet) {
+  const sw = $('[data-swatches]');
+  const tp = $('[data-templates]');
+  if (sheet && sw && tp) {
     const name = $('[data-swatch-name]');
-    const btns = $$('button', sw);
-    let at = 0;
+    const colors = $$('button', sw);
+    const tpls = $$('button', tp);
+    let color = 0;
+    let tpl = 0;
     let auto = 0;
+    let turn = 0;
+    let swapT = 0;
+    const press = (list, i) => list.forEach((b, j) => b.setAttribute('aria-pressed', String(j === i)));
     const paint = (i) => {
-      at = i;
-      btns.forEach((b, j) => b.setAttribute('aria-pressed', String(j === i)));
-      sheet.style.setProperty('--acc', btns[i].style.getPropertyValue('--c'));
-      if (name) name.textContent = btns[i].dataset.name;
+      color = i;
+      press(colors, i);
+      sheet.style.setProperty('--acc', colors[i].style.getPropertyValue('--c'));
+      if (name) name.textContent = colors[i].dataset.name;
     };
-    btns.forEach((b, i) => b.addEventListener('click', () => {
+    // La feuille s'efface un instant, change de gabarit sans transition, puis revient. Version calme : elle change d'un coup.
+    const dress = (i) => {
+      tpl = i;
+      press(tpls, i);
+      clearTimeout(swapT);
+      const put = () => {
+        sheet.classList.add('is-snap');
+        sheet.dataset.tpl = tpls[i].dataset.tpl;
+        void sheet.offsetWidth;
+        sheet.classList.remove('is-snap', 'is-out');
+      };
+      if (calm) { put(); return; }
+      sheet.classList.add('is-out');
+      swapT = setTimeout(put, 170);
+    };
+    const stop = () => {
       clearInterval(auto);
       auto = -1;
+    };
+    colors.forEach((b, i) => b.addEventListener('click', () => {
+      stop();
       if (name) name.parentNode.setAttribute('aria-live', 'polite');
       paint(i);
     }));
-    // Tant que personne n'a touché, les couleurs passent toutes seules, seulement quand la feuille est à l'écran.
+    tpls.forEach((b, i) => b.addEventListener('click', () => {
+      stop();
+      if (i !== tpl) dress(i);
+    }));
+    // Tant que personne n'a touché, les couleurs passent toutes seules (et le gabarit, une fois sur trois), seulement
+    // quand la feuille est à l'écran.
     if (hasIO && !calm) {
       new IntersectionObserver((es) => {
         if (auto === -1) return;
         clearInterval(auto);
-        auto = es[0].isIntersecting ? setInterval(() => paint((at + 1) % btns.length), 2300) : 0;
+        auto = es[0].isIntersecting ? setInterval(() => {
+          turn += 1;
+          paint((color + 1) % colors.length);
+          if (turn % 3 === 0) dress((tpl + 1) % tpls.length);
+        }, 2300) : 0;
       }, { threshold: 0.4 }).observe(sheet);
     }
   }

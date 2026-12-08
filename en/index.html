@@ -451,7 +451,17 @@
     <div class="docs__txt rv">
       <p class="eyebrow">Your documents</p>
       <h2>Clean documents, in your colour</h2>
-      <p class="lead">Six templates, ten colours, your logo. Tap a colour to see.</p>
+      <p class="lead">Six templates, ten colours, your logo. Tap a template and a colour to see.</p>
+      <p class="pick">Template</p>
+      <div class="tpl" role="group" aria-label="Document template" data-templates>
+        <button type="button" data-tpl="classique" aria-pressed="true">Classic</button>
+        <button type="button" data-tpl="bloc" aria-pressed="false">Banner</button>
+        <button type="button" data-tpl="cote" aria-pressed="false">Sidebar</button>
+        <button type="button" data-tpl="robuste" aria-pressed="false">Bold</button>
+        <button type="button" data-tpl="epure" aria-pressed="false">Clean</button>
+        <button type="button" data-tpl="signature" aria-pressed="false">Signature</button>
+      </div>
+      <p class="pick">Colour: <b data-swatch-name>Black</b></p>
       <div class="sw" role="group" aria-label="Document colour" data-swatches>
         <button type="button" style="--c:#1F1F1F" data-name="Black" aria-label="Black" aria-pressed="true"></button>
         <button type="button" style="--c:#1F3A68" data-name="Navy" aria-label="Navy" aria-pressed="false"></button>
@@ -464,20 +474,22 @@
         <button type="button" style="--c:#7A5230" data-name="Walnut" aria-label="Walnut" aria-pressed="false"></button>
         <button type="button" style="--c:#907226" data-name="Brass" aria-label="Brass" aria-pressed="false"></button>
       </div>
-      <p class="sw__name">Colour: <b data-swatch-name>Black</b></p>
-      <ul class="tpl" aria-label="The six templates">
-        <li>Classic</li><li>Banner</li><li>Sidebar</li><li>Bold</li><li>Clean</li><li>Signature</li>
-      </ul>
     </div>
     <div class="docs__vis" aria-hidden="true">
       <div>
-        <div class="sheet rv" data-sheet>
-          <div class="sheet__top">
-            <div class="sheet__co">Boréal Renovations Inc.<small>Laval, Quebec</small></div>
+        <div class="sheet rv" data-sheet data-tpl="classique">
+          <div class="sheet__head">
+            <div class="sheet__id">
+              <span class="sheet__logo"><svg viewBox="0 0 24 24"><path d="M12 2l5 7h-2.6l4.1 6h-3l4 6h-6.4v2h-2.2v-2H4.5l4-6h-3l4.1-6H7z"/></svg></span>
+              <div class="sheet__co">Boréal Renovations Inc.<small>Laval, Quebec</small></div>
+            </div>
             <div class="sheet__kind">Quote<small>Q-2026-0026</small></div>
           </div>
           <div class="sheet__rule"></div>
-          <div class="sheet__for">For<b>Marie Gagnon</b>Job: Bathroom</div>
+          <div class="sheet__info">
+            <div><span>For</span><b>Marie Gagnon</b></div>
+            <div><span>Job</span><b>Bathroom</b></div>
+          </div>
           <div class="sheet__th"><span>Description</span><span>Amount</span></div>
           <div class="sheet__tr"><span>Demolition</span><span>$650.00</span></div>
           <div class="sheet__tr"><span>Ceramic tile</span><span>$1,480.00</span></div>
