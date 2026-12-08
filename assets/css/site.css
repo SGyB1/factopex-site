@@ -65,7 +65,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 @keyframes ping{to{box-shadow:0 0 0 12px rgba(var(--steel-rgb),0)}}
 
 /* ---------- Barre du haut ---------- */
-.top{position:fixed;inset:0 0 auto;z-index:60;height:var(--top);display:flex;align-items:center;gap:24px;padding:0 max(16px,calc((100vw - 1160px)/2));background:rgba(14,15,18,.95);border-bottom:1px solid rgba(var(--champ-rgb),.38)}
+.top{position:fixed;inset:0 0 auto;z-index:60;height:var(--top);display:flex;align-items:center;gap:24px;padding:0 max(16px,calc((100vw - 1160px)/2));background:var(--bar);border-bottom:1px solid rgba(var(--champ-rgb),.38)}
 .top__brand{display:block;flex:none}
 .top__brand img{height:26px;width:auto}
 .top__nav{display:none;margin-left:auto;gap:28px}
@@ -255,12 +255,12 @@ ul,ol{margin:0;padding:0;list-style:none}
 .hero__rule{display:block;width:96px;height:3px;margin-top:22px;border-radius:3px;background:linear-gradient(90deg,var(--brass),rgba(var(--champ-rgb),.3));transform-origin:0 50%}
 .hero__sub{margin-top:18px;max-width:30em;font-size:clamp(18px,2.3vw,22px);line-height:1.45;color:#D9DCE3}
 .hero__zero{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
-.hero__zero li{display:flex;align-items:center;gap:7px;padding:8px 10px;border-radius:10px;background:rgba(11,12,15,.7);border:1px solid rgba(255,255,255,.1);font:600 15px/1 var(--body);color:#E6E9EE}
+.hero__zero li{display:flex;align-items:center;gap:7px;padding:8px 10px;border-radius:10px;background:rgba(11,12,15,.7);border:1px solid rgba(255,255,255,.1);font:600 16px/1 var(--body);color:#E6E9EE}
 .hero__zero .ic{font-size:17px;color:var(--steel)}
 .hero__cta{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin-top:26px}
 .hero__trial{font:600 16px/1.2 var(--body);color:var(--champ)}
 .hero__vis{position:relative;display:grid;place-items:center;perspective:1500px;padding:10px 0 20px}
-.hero__house{position:absolute;left:50%;top:50%;width:min(150%,760px);max-width:none;transform:translate(-50%,-52%)}
+.hero__house{pointer-events:none;position:absolute;left:50%;top:50%;width:min(150%,760px);max-width:none;transform:translate(-50%,-52%)}
 .hero__house path,.hero__house rect{fill:none;stroke:rgba(var(--champ-rgb),.2);stroke-width:1;vector-effect:non-scaling-stroke}
 .hero .phone{--pw:clamp(216px,62vw,286px);transform:rotateY(-15deg) rotateX(6deg) rotateZ(1.5deg);transform-style:preserve-3d}
 .hero .phone__tilt{transform-style:preserve-3d;animation:floaty 7s ease-in-out infinite alternate}
@@ -312,7 +312,8 @@ ul,ol{margin:0;padding:0;list-style:none}
 
 /* ---------- Le chemin de l'argent ---------- */
 .path{position:relative;z-index:0;padding:var(--sec) 0 0;background:linear-gradient(var(--page),var(--bar) 320px)}
-.path__stage{position:sticky;top:var(--top);z-index:5;padding:14px 0 12px;background:linear-gradient(var(--bar) 92%,rgba(14,15,18,0))}
+/* Sous 960 points, rien n'est épinglé : chaque étape a son téléphone (une copie faite par le script), puis son texte. */
+.path__stage{position:relative;padding:14px 0 12px}
 .stepper{display:flex;width:min(100%,340px);margin:0 auto 12px;counter-reset:s}
 .stepper li{position:relative;flex:1;text-align:center;font:600 12px/1.2 var(--body);color:var(--muted);transition:color .3s}
 .stepper li::before{counter-increment:s;content:counter(s);position:relative;z-index:1;display:grid;place-items:center;width:26px;height:26px;margin:0 auto 5px;border-radius:50%;background:#1b1e24 center/62% no-repeat;border:1.5px solid #4a4f5a;font:600 13px/1 var(--body);color:var(--muted);transition:background-color .35s,border-color .35s,box-shadow .35s,color .35s}
@@ -323,28 +324,33 @@ ul,ol{margin:0;padding:0;list-style:none}
 .stepper .is-done{color:var(--s-green)}
 .stepper .is-done::before{color:transparent;background-color:#1D6B34;border-color:var(--s-green);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23EAFFF0' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E")}
 .stepper .is-done::after,.stepper .is-cur::after{background:var(--s-green)}
-.path .phone{--pw:min(84vw,310px,46vh);--pw:min(84vw,310px,46svh);aspect-ratio:300/338;margin-inline:auto;border-radius:calc(var(--pw)*.09);box-shadow:0 0 0 1px rgba(var(--champ-rgb),.4),0 0 24px rgba(var(--champ-rgb),.1),0 20px 50px rgba(0,0,0,.6)}
+.path .phone{--pw:min(76vw,300px,34vh);--pw:min(76vw,300px,34svh);aspect-ratio:300/338;margin-inline:auto;border-radius:calc(var(--pw)*.09);box-shadow:0 0 0 1px rgba(var(--champ-rgb),.4),0 0 24px rgba(var(--champ-rgb),.1),0 20px 50px rgba(0,0,0,.6)}
 .path .phone__glass{border-radius:calc(var(--pw)*.066)}
 .path .app-top,.path .app-nav{display:none}
-.path__steps{padding:8px 0 34vh;padding-bottom:34svh}
-.step{min-height:66vh;min-height:66svh;padding-top:10px}
-.js .step{opacity:.28;transition:opacity .4s}
-.js .step.is-cur{opacity:1}
+.path__steps{padding:8px 0 clamp(40px,8vw,72px)}
+.step{position:relative;padding:0 0 clamp(72px,14vw,104px)}
+.step:last-child{padding-bottom:0}
+.step>:not(.path__stage){max-width:27rem;margin-inline:auto}
+.step__stage{padding:0 0 16px}
+.is-stacked>.path__stage{display:none}
+/* Le chemin, d'une étape à la suivante. */
+.is-stacked .step:not(:last-child)::after{content:"";position:absolute;left:50%;bottom:18px;width:2px;height:calc(clamp(72px,14vw,104px) - 36px);margin-left:-1px;border-radius:2px;background:linear-gradient(var(--brass),rgba(var(--champ-rgb),.12));transform-origin:50% 0}
 .step__n{display:flex;align-items:center;gap:12px;font:600 15px/1 var(--display);letter-spacing:.2em;text-transform:uppercase;color:var(--brass)}
 .step__n::after{content:"";flex:0 1 60px;height:1px;background:rgba(var(--champ-rgb),.5)}
 .step h3{margin-top:10px;font-size:clamp(27px,3.6vw,40px)}
-.step p{margin-top:10px;color:#D3D7DE;max-width:27em}
+.step p{margin-top:10px;color:#D3D7DE}
 .step .btn{align-self:flex-start;margin-top:16px;min-height:46px;padding:0 18px;font-size:16px}
-.step__hint{margin-top:10px;font-size:15px;color:var(--muted)}
+.step__hint{margin-top:10px;font-size:16px;color:var(--muted)}
 .step__hint[hidden]{display:none}
-/* Écran très bas (téléphone couché) : pas de téléphone épinglé. */
+/* Écran très bas (téléphone couché) : le téléphone garde une taille lisible. */
 @media (max-height:520px) and (max-width:959px){
-  .path__stage{position:static}
-  .path .phone{--pw:min(84vw,310px)}
+  .path .phone{--pw:min(60vw,280px)}
 }
 @media (min-width:960px){
   .path__grid{display:grid;grid-template-columns:1fr 440px;gap:clamp(40px,6vw,96px);align-items:start}
-  .path__stage{order:2;top:0;height:100vh;padding:var(--top) 0 0;display:flex;flex-direction:column;justify-content:center;background:none}
+  .path__stage{position:sticky;z-index:5;order:2;top:0;height:100vh;padding:var(--top) 0 0;display:flex;flex-direction:column;justify-content:center}
+  .is-stacked>.path__stage{display:flex}
+  .step__stage{display:none}
   .path .phone{--pw:min(352px,calc((100vh - 200px)*.57));aspect-ratio:300/525;border-radius:calc(var(--pw)*.135);box-shadow:0 0 0 1px rgba(var(--champ-rgb),.4),0 0 24px rgba(var(--champ-rgb),.1),0 40px 90px rgba(0,0,0,.65)}
   .path .phone__glass{border-radius:calc(var(--pw)*.108)}
   .path .app-top,.path .app-nav{display:flex}
@@ -353,7 +359,12 @@ ul,ol{margin:0;padding:0;list-style:none}
   .stepper li::before{width:30px;height:30px;font-size:14px}
   .stepper li::after{top:14px;right:calc(50% + 15px);width:calc(100% - 30px)}
   .path__steps{padding:0 0 12vh}
-  .step{min-height:88vh;display:flex;flex-direction:column;justify-content:center;padding:0}
+  .step,.step:last-child{min-height:88vh;display:flex;flex-direction:column;justify-content:center;padding:0}
+  .step>:not(.path__stage){max-width:none;margin-inline:0}
+  .step p{max-width:27em}
+  .is-stacked .step:not(:last-child)::after{display:none}
+  .js .step{opacity:.28;transition:opacity .4s}
+  .js .step.is-cur{opacity:1}
   .step h3{font-size:clamp(40px,4.4vw,60px)}
   .step p{font-size:21px;margin-top:16px}
   .step__n{font-size:17px}
@@ -382,7 +393,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .feat h3{margin-bottom:12px}
 .feat li{position:relative;padding:5px 0 5px 20px;color:#D3D7DE;line-height:1.4}
 .feat li::before{content:"";position:absolute;left:2px;top:.82em;width:7px;height:7px;border-radius:2px;background:var(--brass);transform:rotate(45deg)}
-.feat__note{margin-top:10px;font-size:15px;color:var(--muted)}
+.feat__note{margin-top:10px;font-size:16px;color:var(--muted)}
 @media (min-width:700px){.feats__grid{grid-template-columns:repeat(2,1fr)}}
 @media (min-width:1060px){.feats__grid{grid-template-columns:repeat(3,1fr)}}
 
@@ -412,8 +423,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .js .sheet.rv{transform:rotateY(-28deg) rotateX(14deg) rotate(5deg) translateY(40px)}
 .js .sheet.rv.in{transform:rotateY(-9deg) rotateX(4deg) rotate(1.2deg)}
 .sheet *{transition:color .45s,background-color .45s,border-color .45s}
-.sheet>*{flex:none;margin-inline:var(--mx);transition:opacity .16s,color .45s,background-color .45s,border-color .45s}
-.sheet.is-out>*{opacity:0}
+.sheet>*{flex:none;margin-inline:var(--mx)}
 .sheet.is-snap *{transition:none!important}
 .sheet__head{display:flex;justify-content:space-between;align-items:flex-start;gap:.9em;margin-top:7%}
 .sheet__id{display:flex;align-items:center;gap:.6em;min-width:0}
@@ -521,7 +531,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .sheet[data-tpl="signature"] .sheet__th{margin-top:.8em;padding:.4em 0;border-bottom:.14em solid var(--acc);background:none}
 .sheet[data-tpl="signature"] .sheet__tot .big{border-color:var(--si)}
 .sheet[data-tpl="signature"] .sheet__tot .big span:first-child{font-size:.62em;letter-spacing:.16em;text-transform:uppercase}
-.docs__cap{margin-top:18px;text-align:center;font-size:14px;color:var(--muted-dark)}
+.docs__cap{margin-top:18px;text-align:center;font-size:16px;color:var(--muted-dark)}
 @media (min-width:900px){.docs__in{grid-template-columns:1fr 1fr;gap:64px}.sheet{width:min(100%,470px);font-size:13.5px}}
 
 /* ---------- Tout reste sur ton téléphone ---------- */
@@ -547,7 +557,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .out--2{right:max(0px,calc(50% - 205px));top:36%}
 .out--3{left:max(0px,calc(50% - 200px));bottom:8%}
 .zeros{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:28px 0 8px}
-.zeros li{padding:16px 10px 14px;border-radius:16px;background:rgba(22,24,28,.9);border:1px solid rgba(var(--champ-rgb),.45);text-align:center;font:600 14px/1.25 var(--body);color:#D3D7DE}
+.zeros li{padding:16px 10px 14px;border-radius:16px;background:rgba(22,24,28,.9);border:1px solid rgba(var(--champ-rgb),.45);text-align:center;font:600 16px/1.25 var(--body);color:#D3D7DE}
 .zeros b{display:block;margin-bottom:4px;font:700 clamp(44px,9vw,64px)/.9 var(--display);color:var(--brass)}
 .ticks{margin-top:20px}
 .ticks li{position:relative;padding:7px 0 7px 34px;line-height:1.4}
@@ -577,10 +587,10 @@ ul,ol{margin:0;padding:0;list-style:none}
 @keyframes roll{from{transform:translateY(70%);opacity:0}}
 .price__per{font:600 20px/1 var(--body);color:var(--muted)}
 .price__trial{display:flex;align-items:center;justify-content:center;gap:10px;margin:14px auto 0;padding:11px 16px;width:fit-content;max-width:100%;border-radius:12px;background:rgba(111,219,142,.1);border:1px solid rgba(111,219,142,.5);font:600 17px/1.2 var(--body);color:var(--s-green)}
-.price__save{min-height:22px;margin-top:10px;text-align:center;font:600 15px/1.4 var(--body);color:var(--champ)}
-.price__tax{margin-top:4px;text-align:center;font:400 14px/1.4 var(--body);color:var(--muted)}
+.price__save{min-height:22px;margin-top:10px;text-align:center;font:600 16px/1.4 var(--body);color:var(--champ)}
+.price__tax{margin-top:4px;text-align:center;font:400 16px/1.4 var(--body);color:var(--muted)}
 .price .ticks{margin-top:22px;padding-top:18px;border-top:1px solid rgba(255,255,255,.1)}
-.price__all{margin-top:20px;font-size:15px;line-height:1.5;color:var(--muted)}
+.price__all{margin-top:20px;font-size:16px;line-height:1.5;color:var(--muted)}
 
 /* ---------- Questions ---------- */
 .faq{padding:var(--sec) 0;background:var(--cream);color:var(--ink-dark)}
@@ -616,7 +626,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .soon .btn{position:relative;margin-top:30px}
 
 /* ---------- Pied de page ---------- */
-.foot{padding:44px 0 56px;background:var(--bar);border-top:1px solid rgba(var(--champ-rgb),.45);font-size:15px;color:var(--muted)}
+.foot{padding:44px 0 56px;background:var(--bar);border-top:1px solid rgba(var(--champ-rgb),.45);font-size:16px;color:var(--muted)}
 .foot__in{display:grid;gap:26px}
 .foot__brand img{height:30px;width:auto}
 .foot__brand p{margin-top:12px;max-width:24em}
@@ -651,6 +661,143 @@ html[data-lang="fr"] [data-l="en"],html[data-lang="en"] [data-l="fr"]{display:no
 .lost h1{font-size:clamp(44px,10vw,84px)}
 .lost p{margin-top:16px;color:#D3D7DE}
 .lost .btn{margin:22px 6px 0}
+
+/* ---------- Les effets : seulement quand les animations sont permises, et seulement sur transform et opacity ---------- */
+/* Les sections claires et sombres se posent l'une sur l'autre, comme des feuilles : le haut arrondi. */
+.docs,.vault,.faq,.soon{position:relative;z-index:1;margin-top:-28px;border-radius:28px 28px 0 0}
+.docs,.faq{box-shadow:0 -14px 40px rgba(0,0,0,.35)}
+.vault,.soon{box-shadow:0 -14px 40px rgba(22,24,28,.18)}
+.soon{background:var(--page)}
+.feats,.price{padding-bottom:calc(var(--sec) + 28px)}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.hero__h .brass{position:relative}
+@media (prefers-reduced-motion:no-preference){
+  /* Les titres arrivent mot par mot (le script coupe les mots). */
+  .w{display:inline-block;overflow:hidden;vertical-align:top;padding:.14em 0 .12em;margin:-.14em 0 -.12em}
+  .w>span{display:inline-block;transform:translateY(118%) rotate(5deg);transform-origin:0 100%;transition:transform .85s var(--ease);transition-delay:calc(.1s + var(--w,0)*55ms)}
+  .in .w>span{transform:none}
+  .js .rv .eyebrow::after,.js .rv .eyebrow--mid::before{transform:scaleX(0);transform-origin:0 50%;transition:transform 1s var(--ease) .2s}
+  .js .rv .eyebrow--mid::before{transform-origin:100% 50%}
+  .js .rv.in .eyebrow::after,.js .rv.in .eyebrow--mid::before{transform:none}
+
+  /* La lumière sur le laiton : une fenêtre étroite glisse sur le mot, le même mot en clair reste en place dessous. */
+  .glint{position:absolute;left:0;top:0;bottom:0;width:26%;overflow:hidden;pointer-events:none;transform:translateX(-102%);-webkit-mask-image:linear-gradient(90deg,transparent,#000 35%,#000 65%,transparent);mask-image:linear-gradient(90deg,transparent,#000 35%,#000 65%,transparent)}
+  .glint>span{display:block;width:384.62%;color:#FFF8E4;white-space:nowrap;transform:translateX(26.52%)}
+  .is-live .glint{animation:glint-a 6.5s linear 2.2s infinite}
+  .is-live .glint>span{animation:glint-b 6.5s linear 2.2s infinite}
+  @keyframes glint-a{0%{transform:translateX(-102%)}24%,100%{transform:translateX(386.62%)}}
+  @keyframes glint-b{0%{transform:translateX(26.52%)}24%,100%{transform:translateX(-100.52%)}}
+
+  /* Les boutons pleins : un reflet passe ; un bouton touché s'enfonce. */
+  .btn--fill{position:relative;overflow:hidden}
+  .btn--fill::after{content:"";position:absolute;inset:0;background:linear-gradient(105deg,transparent 36%,rgba(255,255,255,.8) 50%,transparent 64%);transform:translateX(-130%);pointer-events:none}
+  .is-live .btn--fill::after,.btn--fill.in::after{animation:sheen 5.2s ease-in-out 1.8s infinite}
+  .btn--fill:hover::after{animation:sheen-1 .8s ease-out}
+  @keyframes sheen{0%,72%{transform:translateX(-130%)}100%{transform:translateX(130%)}}
+  @keyframes sheen-1{to{transform:translateX(130%)}}
+  .btn:active{transform:scale(.96)}
+  .hero__cta .btn .ic{animation:nudge 1.7s ease-in-out infinite}
+  @keyframes nudge{50%{transform:translateY(5px)}}
+  .tpl button:active,.seg button:active,.sw button:active{transform:scale(.94)}
+  .tpl button,.seg button,.sw button{transition:background .25s,color .25s,border-color .25s,transform .18s var(--ease)}
+
+  /* L'ouverture : de la poussière de laiton flotte, un reflet passe sur l'écran, le décor suit le défilement. */
+  .hero__bg::before,.hero__bg::after{content:"";position:absolute;inset:-8% 0;animation:dust 17s ease-in-out infinite alternate;background:
+    radial-gradient(2px 2px at 9% 18%,rgba(var(--champ-rgb),.85),transparent 70%),radial-gradient(1.5px 1.5px at 23% 64%,rgba(var(--champ-rgb),.7),transparent 70%),
+    radial-gradient(2.5px 2.5px at 41% 33%,rgba(var(--champ-rgb),.55),transparent 70%),radial-gradient(1.5px 1.5px at 58% 79%,rgba(var(--steel-rgb),.7),transparent 70%),
+    radial-gradient(2px 2px at 72% 22%,rgba(var(--champ-rgb),.8),transparent 70%),radial-gradient(1.5px 1.5px at 86% 57%,rgba(var(--champ-rgb),.6),transparent 70%),
+    radial-gradient(2px 2px at 94% 88%,rgba(var(--steel-rgb),.6),transparent 70%),radial-gradient(1.5px 1.5px at 33% 91%,rgba(var(--champ-rgb),.7),transparent 70%)}
+  .hero__bg::after{inset:-8% 0;animation-duration:26s;animation-direction:alternate-reverse;opacity:.6;background-position:50% 50%;transform-origin:50% 50%;scale:1.35 -1.2}
+  @keyframes dust{from{transform:translate3d(-1.5%,5%,0)}to{transform:translate3d(1.5%,-5%,0)}}
+  .js .hero:not(.is-live) .hero__bg::before,.js .hero:not(.is-live) .hero__bg::after{animation-play-state:paused}
+  .phone__glass::after{content:"";position:absolute;inset:-10% -70%;z-index:3;background:linear-gradient(112deg,transparent 44%,rgba(255,255,255,.11) 50%,transparent 56%);transform:translateX(-70%);pointer-events:none}
+  .hero.is-live .phone__glass::after{animation:glare 7s ease-in-out 3s infinite}
+  @keyframes glare{0%,62%{transform:translateX(-70%)}100%{transform:translateX(70%)}}
+
+  /* Les étapes sur téléphone : le téléphone se relève, le texte suit, le chemin se trace jusqu'à l'étape suivante. */
+  .path .phone::after{content:"";position:absolute;inset:-1px;border-radius:inherit;box-shadow:0 0 0 1.5px rgba(var(--champ-rgb),.95),0 0 38px rgba(var(--champ-rgb),.5);opacity:0;pointer-events:none}
+  .is-play .phone::after{animation:halo 1.5s var(--ease)}
+  @keyframes halo{0%{opacity:0;transform:scale(.99)}22%{opacity:1}100%{opacity:0;transform:scale(1.035)}}
+  .stepper .is-done::before{animation:node .55s cubic-bezier(.3,1.7,.5,1)}
+  @keyframes node{from{transform:scale(.55)}}
+  @media (max-width:959px){
+    .js .is-stacked .step__stage{opacity:0;transform:perspective(900px) rotateX(18deg) translateY(48px) scale(.92);transform-origin:50% 100%;transition:opacity .7s var(--ease),transform .95s var(--ease)}
+    .js .is-stacked .step.in .step__stage{opacity:1;transform:none}
+    .js .is-stacked .step>:not(.path__stage){opacity:0;transform:translateY(20px);transition:opacity .55s var(--ease) .12s,transform .7s var(--ease) .12s}
+    .js .is-stacked .step>h3{transition-delay:.2s}
+    .js .is-stacked .step>h3~*{transition-delay:.28s}
+    .js .is-stacked .step.in>:not(.path__stage){opacity:1;transform:none}
+    .js .is-stacked .step:not(:last-child)::after{transform:scaleY(0);transition:transform 1s var(--ease) .45s}
+    .js .is-stacked .step.in:not(:last-child)::after{transform:none}
+  }
+
+  /* Les fonctions : chaque carte se relève en 3D, un reflet la traverse, ses lignes arrivent une à une. */
+  .js .feat.rv{transform:perspective(1000px) rotateX(15deg) translateY(46px) scale(.94);transform-origin:50% 100%}
+  .js .feat.rv.in{transform:none}
+  .feat::after{content:"";position:absolute;inset:0;background:linear-gradient(108deg,transparent 40%,rgba(var(--champ-rgb),.2) 50%,transparent 60%);transform:translateX(-115%);pointer-events:none}
+  .js .feat.in::after{animation:sweep 1.25s var(--ease) calc(.3s + var(--i,0)*90ms) both}
+  @keyframes sweep{to{transform:translateX(115%)}}
+  .js .feat .feat__ic{transform:scale(.4) rotate(-14deg);transition:transform .75s cubic-bezier(.3,1.6,.5,1) calc(.15s + var(--i,0)*90ms)}
+  .js .feat.in .feat__ic{transform:none}
+  .js .feat li,.js .ticks li{opacity:0;transform:translateX(-12px);transition:opacity .5s var(--ease),transform .6s var(--ease)}
+  .js .feat.in li,.js .in .ticks li,.js .ticks.in li{opacity:1;transform:none}
+  .js .feat li:nth-child(1),.js .ticks li:nth-child(1){transition-delay:.25s}
+  .js .feat li:nth-child(2),.js .ticks li:nth-child(2){transition-delay:.32s}
+  .js .feat li:nth-child(3),.js .ticks li:nth-child(3){transition-delay:.39s}
+  .js .feat li:nth-child(4),.js .ticks li:nth-child(4){transition-delay:.46s}
+  .js .feat li:nth-child(n+5),.js .ticks li:nth-child(n+5){transition-delay:.53s}
+  @media (hover:hover) and (pointer:fine){
+    .js .feat.rv.in:hover{transform:perspective(1000px) rotateX(calc(var(--rx,0)*1deg)) rotateY(calc(var(--ry,0)*1deg)) translateY(-4px);transition:transform .18s ease-out,border-color .3s,box-shadow .3s}
+    /* La lueur qui suit la souris. */
+    .curglow{position:fixed;left:0;top:0;z-index:30;width:560px;height:560px;margin:-280px 0 0 -280px;border-radius:50%;background:radial-gradient(closest-side,rgba(var(--champ-rgb),.09),rgba(var(--champ-rgb),0));mix-blend-mode:screen;opacity:0;transition:opacity .5s;pointer-events:none;will-change:transform}
+    .curglow.on{opacity:1}
+  }
+
+  /* Les documents : la feuille tourne sur elle-même pour changer de gabarit ; le bouton choisi rebondit. */
+  .sheet.is-flip{animation:flip .58s cubic-bezier(.45,0,.55,1)}
+  @keyframes flip{0%{transform:rotateY(-9deg) rotateX(4deg) rotate(1.2deg)}49.9%{transform:rotateY(-90deg) rotateX(4deg) rotate(1.2deg) scale(.96)}50%{transform:rotateY(90deg) rotateX(4deg) rotate(1.2deg) scale(.96)}100%{transform:rotateY(-9deg) rotateX(4deg) rotate(1.2deg)}}
+  .sw button[aria-pressed="true"]::before{animation:pop-in .5s cubic-bezier(.3,1.8,.5,1)}
+  .tpl button[aria-pressed="true"]{animation:pop-in .4s cubic-bezier(.3,1.5,.5,1)}
+  @keyframes pop-in{from{transform:scale(.72)}}
+
+  /* Tes données : les trois zéros finissent leur décompte ; ce qui reste dehors est écarté. */
+  .roll{display:block;height:.9em;overflow:hidden}
+  .roll>span{display:block;transition:transform 1.5s cubic-bezier(.2,.85,.2,1) calc(.25s + var(--i,0)*.2s)}
+  .zeros.in .roll>span{transform:translateY(-75%)}
+  .js .vault__vis.in .out{animation:knock .7s var(--ease) calc(.75s + var(--i,0)*.2s)}
+  @keyframes knock{35%{transform:translate3d(-7px,3px,0) rotate(-7deg)}70%{transform:translate3d(3px,0,0) rotate(3deg)}}
+  .js .zeros li{transform:scale(.86);transition:transform .7s cubic-bezier(.3,1.5,.5,1)}
+  .js .zeros li:nth-child(2){transition-delay:.1s}
+  .js .zeros li:nth-child(3){transition-delay:.2s}
+  .js .zeros.in li{transform:none}
+
+  /* Le prix : la carte se relève. Les questions : la réponse descend en place. Bientôt : la lueur respire. */
+  .js .price__card.rv{transform:perspective(1100px) rotateX(12deg) translateY(52px) scale(.95);transform-origin:50% 100%}
+  .js .price__card.rv.in{transform:none}
+  .qa[open] .qa__a{animation:qa-in .5s var(--ease) both}
+  @keyframes qa-in{from{opacity:0;transform:translateY(-10px)}}
+  .soon__glow{animation:breathe 5.5s ease-in-out infinite alternate}
+  @keyframes breathe{from{opacity:.55;transform:translate(-50%,-50%) scale(.9)}to{opacity:1;transform:translate(-50%,-50%) scale(1.08)}}
+  .band__set{transform:skewX(calc(var(--sk,0)*1deg))}
+
+  /* Liés au défilement (là où le navigateur le permet) : le décor de l'ouverture, les téléphones des étapes, la feuille. */
+  @supports (animation-timeline:view()){
+    .hero{view-timeline:--hero block}
+    .hero__grid{animation:par-grid linear both;animation-timeline:--hero;animation-range:exit 0% exit 100%}
+    @keyframes par-grid{to{transform:translate3d(0,24%,0)}}
+    .hero__vis{animation:par-vis linear both;animation-timeline:--hero;animation-range:exit 0% exit 100%}
+    @keyframes par-vis{to{transform:translate3d(0,-7%,0) scale(.93)}}
+    @media (max-width:959px){
+      .step__stage .phone{animation:tilt linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+      @keyframes tilt{from{transform:perspective(900px) rotateX(11deg) scale(.96)}50%{transform:perspective(900px) rotateX(0deg) scale(1)}to{transform:perspective(900px) rotateX(-9deg) scale(.96)}}
+      .step__stage .phone__glass::after{animation:glare-s linear both;animation-timeline:view();animation-range:cover 10% cover 90%}
+      @keyframes glare-s{from{transform:translateX(-70%)}to{transform:translateX(70%)}}
+    }
+    .docs__vis>div{animation:lift linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+    @keyframes lift{from{transform:translate3d(0,34px,0)}to{transform:translate3d(0,-34px,0)}}
+    .vault__vis .safe{animation:lift linear both;animation-timeline:view();animation-range:cover 0% cover 100%}
+  }
+}
 
 /* ---------- Version calme : « réduire les animations » ---------- */
 @media (prefers-reduced-motion:reduce){
