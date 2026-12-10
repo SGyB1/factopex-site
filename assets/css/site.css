@@ -124,8 +124,12 @@ ul,ol{margin:0;padding:0;list-style:none}
 .card__row{display:flex;align-items:center;justify-content:space-between;gap:.8em}
 .card__row>b{font-size:1.35em}
 .tiles{display:grid;gap:.7em}
-.tiles--3{grid-template-columns:repeat(3,1fr)}
 .tiles--2{grid-template-columns:repeat(2,1fr)}
+/* L'Accueil de l'app : la Soumission au centre, 1,5 fois plus large, et les trois tuiles du haut plus hautes. */
+.tiles--home{grid-template-columns:1fr 1.5fr 1fr}
+.tiles--home .tile{align-content:center;min-height:6.3em;padding:.7em .2em}
+.tile--big{font-size:1.24em}
+.tile--big .ic{font-size:2.05em}
 .tile{display:grid;justify-items:center;gap:.35em;padding:.9em .3em;border-radius:1.1em;background:var(--box);border:1px solid rgba(var(--champ-rgb),.75);box-shadow:0 0 .4em rgba(var(--champ-rgb),.22);font:600 1.08em/1.1 var(--body);text-align:center;white-space:nowrap}
 .tile .ic{font-size:2em;color:var(--steel)}
 .tile--row{display:flex;justify-content:center;align-items:center;gap:.6em;padding:.75em .4em}
