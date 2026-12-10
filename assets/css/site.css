@@ -314,6 +314,122 @@ ul,ol{margin:0;padding:0;list-style:none}
   .float--r{left:-7%}
 }
 
+/* ---------- La lecture des reçus ---------- */
+/* La feuille se pose sur l'ouverture (le haut arrondi). Sans animation, on voit l'état final : le reçu redressé, la fiche remplie. */
+.scan{position:relative;z-index:1;margin-top:-28px;padding:var(--sec) 0 clamp(56px,8vw,96px);border-radius:28px 28px 0 0;background:radial-gradient(80% 46% at 50% 34%,rgba(var(--steel-rgb),.1),transparent 72%),linear-gradient(var(--box) 62%,var(--page));box-shadow:0 -14px 40px rgba(0,0,0,.4)}
+.scan .eyebrow{white-space:nowrap}
+.rs{--t0:3.3s;--dt:.52s;display:grid;gap:10px;justify-items:center;max-width:980px;margin-inline:auto}
+.rs__cam{position:relative;display:grid;place-items:center;width:100%;min-height:310px;padding:46px 16px 22px;border-radius:22px;overflow:hidden;background:radial-gradient(70% 60% at 50% 55%,#23262d,#08090b);border:1px solid rgba(255,255,255,.1)}
+.rs__tag{position:absolute;left:14px;top:13px;display:flex;align-items:center;gap:7px;font:600 14px/1 var(--body);color:var(--steel)}
+.rs__tag .ic{font-size:19px}
+.rs__frame{position:relative;padding:16px}
+/* Le cadre du scanner : quatre coins de laiton, dessinés par des dégradés. */
+.rs__frame::before{content:"";position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(var(--brass),var(--brass)) 0 0/24px 2px,linear-gradient(var(--brass),var(--brass)) 0 0/2px 24px,
+  linear-gradient(var(--brass),var(--brass)) 100% 0/24px 2px,linear-gradient(var(--brass),var(--brass)) 100% 0/2px 24px,
+  linear-gradient(var(--brass),var(--brass)) 0 100%/24px 2px,linear-gradient(var(--brass),var(--brass)) 0 100%/2px 24px,
+  linear-gradient(var(--brass),var(--brass)) 100% 100%/24px 2px,linear-gradient(var(--brass),var(--brass)) 100% 100%/2px 24px;background-repeat:no-repeat}
+.rs__paper{filter:drop-shadow(0 14px 22px rgba(0,0,0,.6))}
+.rs__tk{position:relative;display:grid;gap:3px;width:178px;padding:14px 13px 20px;background:var(--cream-2);color:#23262c;font:400 10.5px/1.35 var(--body);font-variant-numeric:tabular-nums;
+  -webkit-mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/12px 100%;mask:conic-gradient(from -45deg at bottom,#0000,#000 1deg 89deg,#0000 90deg) 50%/12px 100%}
+/* Le papier froissé : des plis clairs et sombres, et un voile gris. Le scanner les efface. */
+.rs__tk::before{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;opacity:0;
+  background:linear-gradient(103deg,transparent 36%,rgba(0,0,0,.13) 38.5%,rgba(255,255,255,.5) 40.5%,transparent 44%),
+  linear-gradient(82deg,transparent 61%,rgba(0,0,0,.1) 63%,rgba(255,255,255,.45) 65%,transparent 68%),
+  linear-gradient(172deg,transparent 27%,rgba(0,0,0,.12) 29%,rgba(255,255,255,.45) 31%,transparent 35%),
+  linear-gradient(8deg,transparent 52%,rgba(0,0,0,.1) 54%,rgba(255,255,255,.4) 56%,transparent 60%),
+  linear-gradient(140deg,transparent 70%,rgba(0,0,0,.09) 72%,rgba(255,255,255,.35) 74%,transparent 78%),
+  rgba(70,60,40,.2)}
+.rs__tk ul{display:grid;gap:2px;padding:5px 0;border-top:1px dashed #a9a290}
+.rs__tk li,.rs__shop,.rs__when{position:relative}
+.rs__tk li{display:flex;justify-content:space-between;gap:8px}
+.rs__tk li b{font-weight:400;white-space:nowrap}
+.rs__shop{font:700 14.5px/1.1 var(--display);letter-spacing:.06em;text-transform:uppercase;text-align:center}
+.rs__when,.rs__bye{text-align:center;color:#5b5648}
+.rs__bye{padding-top:4px;border-top:1px dashed #a9a290;letter-spacing:.12em;text-transform:uppercase}
+.rs__tk .rs__big{margin:2px 0;font-weight:700;font-size:1.25em;text-transform:uppercase}
+.rs__tk .rs__big b{font-weight:700}
+.rs__tk [style]::after{content:"";position:absolute;inset:-1px -5px;border-radius:3px;background:rgba(61,139,255,.3);opacity:0}
+.rs__beam{position:absolute;inset:0;pointer-events:none;opacity:0;transform:translateY(-96%)}
+.rs__beam::after{content:"";position:absolute;left:5%;right:5%;bottom:0;height:64px;border-bottom:2px solid #EAF3FF;background:linear-gradient(transparent,rgba(var(--steel-rgb),.3))}
+.rs__link{position:relative;z-index:1;display:grid;place-items:center;width:42px;height:42px;margin:-22px 0;border-radius:50%;background:var(--filled);border:1px solid rgba(var(--steel-rgb),.6);color:var(--steel);font-size:20px}
+.rs__link::after{content:"";position:absolute;inset:-1px;border-radius:50%;border:2px solid var(--steel);opacity:0}
+.rs__fiche{width:100%;border-radius:22px;overflow:hidden;background:var(--box);border:1px solid rgba(var(--champ-rgb),.75);box-shadow:0 0 18px rgba(var(--champ-rgb),.16),0 30px 60px rgba(0,0,0,.45)}
+.rs__bar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 10px;padding:16px 18px 13px;background:var(--bar);border-bottom:1px solid rgba(var(--champ-rgb),.4)}
+.rs__bar b{font:700 24px/1 var(--display);letter-spacing:.04em;text-transform:uppercase}
+.rs__bar .bub{font-size:13px}
+.rs__body{padding:8px 18px 18px}
+.rs__f{position:relative;display:flex;align-items:baseline;justify-content:space-between;gap:14px;padding:8px 0;border-bottom:1px solid rgba(255,255,255,.09);font-size:16px;line-height:1.3}
+.rs__f>span{color:var(--muted)}
+.rs__f>b{font-weight:600;text-align:right;font-variant-numeric:tabular-nums}
+.rs__f::before{content:"";position:absolute;inset:1px -8px;border-radius:8px;background:rgba(61,139,255,.2);opacity:0;pointer-events:none}
+.rs__f--sec{padding:12px 0 2px;border:0}
+.rs__f--sec>span{font:600 13px/1 var(--display);letter-spacing:.16em;text-transform:uppercase;color:var(--brass)}
+.rs__f--it>span{color:#E6E9EE}
+.rs__f--it>b{white-space:nowrap}
+.rs__f--tx{padding:5px 0;border:0;font-size:15px}
+.rs__f--tx>b{font-weight:400;color:var(--muted)}
+.rs__f--tot{margin-top:4px;padding:9px 0 8px;border-top:1.5px solid rgba(255,255,255,.5);font:700 30px/1 var(--display)}
+.rs__f--tot>span{color:#fff}
+.rs__f--tot>b{font-weight:700}
+.rs__chk{position:relative;display:inline-block;margin-left:8px;padding:3px 8px;border-radius:99px;background:var(--s-brass);color:#1F1A05;font:600 12px/1.2 var(--body);font-style:normal;white-space:nowrap;vertical-align:1px}
+/* Une fois approuvé, la pastille « À vérifier » devient un crochet vert. */
+.rs__chk::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;border-radius:inherit;background:var(--s-green);color:#0d2a15;font-weight:700;opacity:0}
+.rs__go{position:relative;display:grid;place-items:center;min-height:50px;margin-top:16px;border-radius:13px;overflow:hidden;background:var(--fill);color:var(--fill-ink);font:600 17px/1 var(--body)}
+.rs__ok{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--s-green);color:#0d2a15;opacity:0}
+.rs__ok .ic{font-size:22px;stroke-width:2.4}
+.rs__cap{max-width:44em;margin:22px auto 0;text-align:center;font-size:16px;color:var(--muted)}
+.rs__pts{display:grid;gap:14px;margin-top:clamp(36px,6vw,56px)}
+.rs__pts li{padding:20px 20px 22px;border-radius:18px;background:rgba(22,24,28,.92);border:1px solid rgba(var(--champ-rgb),.45)}
+.rs__ic{display:grid;place-items:center;width:44px;height:44px;margin-bottom:14px;border-radius:12px;background:var(--filled);color:var(--steel);font-size:24px}
+.rs__pts h3{font-size:clamp(23px,2.6vw,26px);margin-bottom:8px}
+.rs__pts p{color:#D3D7DE;line-height:1.45}
+@media (min-width:400px){.rs__tk{width:196px;font-size:11.5px}}
+@media (min-width:640px){.rs__pts{grid-template-columns:repeat(2,1fr)}}
+@media (min-width:860px){
+  .rs{grid-template-columns:minmax(0,.92fr) auto minmax(0,1.08fr);align-items:center;gap:0}
+  .rs__cam{min-height:470px;padding:52px 24px 28px}
+  .rs__tk{width:236px;padding:18px 17px 26px;font-size:13.5px;gap:4px}
+  .rs__shop{font-size:18px}
+  .rs__frame{padding:20px}
+  .rs__link{margin:0 -21px;transform:rotate(-90deg)}
+  .rs__fiche{max-width:470px}
+  .rs__body{padding:10px 22px 22px}
+}
+@media (min-width:1060px){.rs__pts{grid-template-columns:repeat(4,1fr)}}
+@media (prefers-reduced-motion:no-preference){
+  /* Avant de partir : le reçu n'est pas encore là, la fiche est vide. Le script lance la suite quand on la voit, puis la recommence. */
+  .js .rs__tk{opacity:0}
+  .js .rs__tk::before{opacity:1}
+  .js .rs__f,.js .rs__chk{opacity:0}
+  .js .rs__go{opacity:.38}
+  .js .rs__frame::before{opacity:.45;transform:scale(1.07)}
+  .js .is-play .rs__frame::before{animation:rs-lock .5s var(--ease) .75s both}
+  .js .is-play .rs__tk{animation:rs-tk 3.2s var(--ease) both}
+  .js .is-play .rs__tk::before{animation:rs-clean 3.2s linear both}
+  .js .is-play .rs__beam{animation:rs-beam 1.5s cubic-bezier(.45,0,.55,1) 1s both}
+  .js .is-play .rs__tk [style]::after{animation:rs-hl .62s linear both;animation-delay:calc(var(--t0) + var(--k)*var(--dt))}
+  .js .is-play .rs__f{animation:rs-in .5s var(--ease) both;animation-delay:calc(var(--t0) + .2s + var(--k)*var(--dt))}
+  .js .is-play .rs__f::before{animation:rs-hl .7s linear both;animation-delay:calc(var(--t0) + .2s + var(--k)*var(--dt))}
+  .js .is-play .rs__chk{animation:rs-chk 1.5s var(--ease) both;animation-delay:calc(var(--t0) + .5s + 8*var(--dt))}
+  .js .is-play .rs__chk::after{animation:rs-ok .35s var(--ease) 9.4s both}
+  .js .is-play .rs__link::after{animation:rs-ring 1.04s ease-out var(--t0) 5 both}
+  .js .is-play .rs__go{animation:rs-ready .4s ease 8.4s both,rs-press .45s var(--ease) 9.1s}
+  .js .is-play .rs__ok{animation:rs-ok .35s var(--ease) 9.3s both}
+  .js .is-play.is-out .rs__paper,.js .is-play.is-out .rs__body{opacity:0;transition:opacity .55s}
+  @keyframes rs-lock{from{opacity:.45;transform:scale(1.07)}to{opacity:1;transform:none}}
+  @keyframes rs-tk{0%{opacity:0;transform:translateY(-38px) rotate(-14deg) scale(.93)}20%{opacity:1;transform:rotate(-7deg) scale(.96)}62%{opacity:1;transform:rotate(-7deg) scale(.96)}100%{opacity:1;transform:none}}
+  @keyframes rs-clean{0%,62%{opacity:1}100%{opacity:0}}
+  @keyframes rs-beam{0%{opacity:0;transform:translateY(-96%)}12%,86%{opacity:1}100%{opacity:0;transform:translateY(-3%)}}
+  @keyframes rs-hl{0%{opacity:0}22%,62%{opacity:1}100%{opacity:0}}
+  @keyframes rs-in{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  @keyframes rs-chk{0%{opacity:0;transform:scale(.6)}22%{opacity:1;transform:scale(1.12)}34%,100%{opacity:1;transform:none}}
+  @keyframes rs-ring{from{opacity:.9;transform:scale(1)}to{opacity:0;transform:scale(1.7)}}
+  @keyframes rs-ready{from{opacity:.38}to{opacity:1}}
+  @keyframes rs-press{50%{transform:scale(.95)}}
+  @keyframes rs-ok{from{opacity:0;transform:scale(1.15)}to{opacity:1;transform:none}}
+}
+
 /* ---------- Le chemin de l'argent ---------- */
 .path{position:relative;z-index:0;padding:var(--sec) 0 0;background:linear-gradient(var(--page),var(--bar) 320px)}
 /* Sous 960 points, rien n'est épinglé : chaque étape a son téléphone (une copie faite par le script), puis son texte. */

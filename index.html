@@ -75,6 +75,7 @@
   <symbol id="i-down" viewBox="0 0 24 24"><path pathLength="1" d="M12 5v14M6 13l6 6 6-6"/></symbol>
   <symbol id="i-project" viewBox="0 0 24 24"><rect pathLength="1" x="5" y="4.5" width="14" height="16.5" rx="2"/><path pathLength="1" d="M9 4.5V3h6v1.5M9 10h6M9 14h6M9 18h3"/></symbol>
   <symbol id="i-pen" viewBox="0 0 24 24"><path pathLength="1" d="M3 19c3-6 5-9 6.5-9s.5 6 2.5 6 2.5-4 4-4 1.5 3 5 3"/></symbol>
+  <symbol id="i-mark" viewBox="0 0 24 24"><path pathLength="1" d="M7 3.5h10v17l-5-3.7-5 3.7z"/><path pathLength="1" d="M10 8.5h4"/></symbol>
   <symbol id="i-globe" viewBox="0 0 24 24"><circle pathLength="1" cx="12" cy="12" r="8.5"/><path pathLength="1" d="M3.5 12h17M12 3.5c3 3.2 3 13.8 0 17M12 3.5c-3 3.2-3 13.8 0 17"/></symbol>
 </svg>
 
@@ -170,6 +171,68 @@
         </div>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- La lecture des reçus : le reçu passe au scanner, la fiche Dépense se remplit -->
+<section class="scan" id="recus">
+  <div class="wrap">
+    <header class="sec-h sec-h--mid rv">
+      <p class="eyebrow eyebrow--mid">Lecture des reçus</p>
+      <h2>Photographie ton reçu, la dépense se remplit</h2>
+      <p class="lead">Touche «&nbsp;Scanner dépense&nbsp;» et prends ton reçu d’achat en photo&nbsp;: le scanner le cadre, le redresse et le nettoie. La lecture se fait dans ton téléphone. Toi, tu vérifies, puis tu approuves.</p>
+    </header>
+    <div class="rs rv" data-scan aria-hidden="true">
+      <div class="rs__cam">
+        <span class="rs__tag"><svg class="ic"><use href="#i-scan"/></svg>Scanner dépense</span>
+        <div class="rs__frame">
+          <div class="rs__paper">
+            <div class="rs__tk">
+              <b class="rs__shop" style="--k:0">Quincaillerie du Coin</b>
+              <span class="rs__when" style="--k:1">2026-12-04 · 10 h 42</span>
+              <ul>
+              <li style="--k:2"><span>2 × Vis à terrasse</span><b>24,98</b></li>
+              <li style="--k:3"><span>Scellant silicone</span><b>8,79</b></li>
+              <li style="--k:4"><span>Lame de scie</span><b>21,99</b></li>
+              </ul>
+              <ul class="rs__sum">
+                <li><span>Sous-total</span><b>55,76</b></li>
+                <li style="--k:5"><span>TPS 5&nbsp;%</span><b>2,79</b></li>
+                <li style="--k:6"><span>TVQ 9,975&nbsp;%</span><b>5,56</b></li>
+                <li class="rs__big" style="--k:7"><span>Total</span><b>64,11&nbsp;$</b></li>
+                <li style="--k:8"><span>Débit</span><b>**** 0000</b></li>
+              </ul>
+              <span class="rs__bye">Merci&nbsp;!</span>
+            </div>
+          </div>
+        </div>
+        <i class="rs__beam"></i>
+      </div>
+      <span class="rs__link"><svg class="ic"><use href="#i-down"/></svg></span>
+      <div class="rs__fiche">
+        <div class="rs__bar"><b>Dépense</b><span class="bub bub--teal">Lu sur le reçu</span></div>
+        <div class="rs__body">
+          <div class="rs__f" style="--k:0"><span>Fournisseur</span><b>Quincaillerie du Coin</b></div>
+          <div class="rs__f" style="--k:1"><span>Date</span><b>4 déc. 2026</b></div>
+          <div class="rs__f rs__f--sec" style="--k:2"><span>Articles</span></div>
+          <div class="rs__f rs__f--it" style="--k:2"><span>2 × Vis à terrasse</span><b>24,98&nbsp;$</b></div>
+          <div class="rs__f rs__f--it" style="--k:3"><span>1 × Scellant silicone</span><b>8,79&nbsp;$</b></div>
+          <div class="rs__f rs__f--it" style="--k:4"><span>1 × Lame de scie</span><b>21,99&nbsp;$</b></div>
+          <div class="rs__f rs__f--tx" style="--k:5"><span>TPS 5&nbsp;%</span><b>2,79&nbsp;$</b></div>
+          <div class="rs__f rs__f--tx" style="--k:6"><span>TVQ 9,975&nbsp;%</span><b>5,56&nbsp;$</b></div>
+          <div class="rs__f rs__f--tot" style="--k:7"><span>Total</span><b>64,11&nbsp;$</b></div>
+          <div class="rs__f" style="--k:8"><span>Mode de paiement</span><b>Débit<em class="rs__chk">À vérifier</em></b></div>
+          <div class="rs__go"><span>Approuver</span><span class="rs__ok"><svg class="ic"><use href="#i-check"/></svg>Approuvée</span></div>
+        </div>
+      </div>
+    </div>
+    <p class="rs__cap rv">Reçu fictif, illustration simplifiée. Ce qui se remplit&nbsp;: le fournisseur, la date, les articles avec leur quantité et leur prix, les taxes, le total (pourboire compris) et le mode de paiement.</p>
+    <ul class="rs__pts">
+      <li class="rv" style="--i:0"><span class="rs__ic"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg></span><h3>Dans ton téléphone</h3><p>La lecture se fait sur ton téléphone&nbsp;: aucun serveur, aucun compte, rien n’est envoyé.</p></li>
+      <li class="rv" style="--i:1"><span class="rs__ic"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg></span><h3>Canada et États-Unis</h3><p>TPS, TVH, TVQ et TVP au Canada, taxes de vente aux États-Unis.</p></li>
+      <li class="rv" style="--i:2"><span class="rs__ic"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><h3>C’est toi qui approuves</h3><p>Tu vérifies toujours avant d’enregistrer. Ce qui est incertain est marqué «&nbsp;À vérifier&nbsp;».</p></li>
+      <li class="rv" style="--i:3"><span class="rs__ic"><svg class="ic" aria-hidden="true"><use href="#i-mark"/></svg></span><h3>Elle retient tes fournisseurs</h3><p>Corrige une catégorie ou un mode de paiement une fois&nbsp;: la fois suivante, c’est déjà rempli.</p></li>
+    </ul>
   </div>
 </section>
 

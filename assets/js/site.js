@@ -487,4 +487,27 @@
       }, { passive: true });
     }
   }
+
+  /* ---- 10. La lecture des reçus : l'animation part quand on la voit, puis recommence. Dans la version calme, la fiche est déjà remplie. ---- */
+  const scan = $('[data-scan]');
+  if (scan && !calm) {
+    let fade = 0;
+    let again = 0;
+    let on = false;
+    const stop = () => { clearTimeout(fade); clearTimeout(again); scan.classList.remove('is-play', 'is-out'); };
+    const play = () => {
+      stop();
+      void scan.offsetWidth;
+      scan.classList.add('is-play');
+      fade = setTimeout(() => scan.classList.add('is-out'), 13400);
+      again = setTimeout(play, 14100);
+    };
+    if (hasIO) {
+      new IntersectionObserver((es) => es.forEach((e) => {
+        if (e.intersectionRatio >= 0.3) { if (!on) { on = true; play(); } } else if (!e.isIntersecting && on) { on = false; stop(); }
+      }), { threshold: [0, 0.3] }).observe(scan);
+    } else {
+      play();
+    }
+  }
 })();
