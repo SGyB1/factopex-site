@@ -82,9 +82,9 @@
 <header class="top">
   <a class="top__brand" href="./" aria-label="FactOpex, home"><img src="../assets/img/factopex-mot-symbole.webp" width="125" height="26" alt="FactOpex"></a>
   <nav class="top__nav" aria-label="Page sections">
-    <a href="#recus">Receipts</a>
     <a href="#chemin">How it works</a>
     <a href="#fonctions">Features</a>
+    <a href="#recus">Receipts</a>
     <a href="#donnees">Your data</a>
     <a href="#prix">Pricing</a>
     <a href="#questions">Questions</a>
@@ -173,68 +173,6 @@
         </div>
       </div>
     </div>
-  </div>
-</section>
-
-<!-- Receipt reading: the receipt goes through the scanner, the Expense form fills in -->
-<section class="scan" id="recus">
-  <div class="wrap">
-    <header class="sec-h sec-h--mid rv">
-      <p class="eyebrow eyebrow--mid">Receipt reading</p>
-      <h2>Snap your receipt, the expense fills itself in</h2>
-      <p class="lead">Tap “Scan expense” and take a photo of your purchase receipt: the scanner frames it, straightens it and cleans it up. The reading happens on your phone. You check, then you save.</p>
-    </header>
-    <div class="rs rv" data-scan aria-hidden="true">
-      <div class="rs__cam">
-        <span class="rs__tag"><svg class="ic"><use href="#i-scan"/></svg>Scan expense</span>
-        <div class="rs__frame">
-          <div class="rs__paper">
-            <div class="rs__tk">
-              <b class="rs__shop" style="--k:0">Corner Hardware</b>
-              <span class="rs__when" style="--k:1">2026-12-04 · 10:42 AM</span>
-              <ul>
-              <li style="--k:2"><span>2 × Deck screws</span><b>24.98</b></li>
-              <li style="--k:3"><span>Silicone sealant</span><b>8.79</b></li>
-              <li style="--k:4"><span>Saw blade</span><b>21.99</b></li>
-              </ul>
-              <ul class="rs__sum">
-                <li><span>Subtotal</span><b>55.76</b></li>
-                <li style="--k:5"><span>GST 5%</span><b>2.79</b></li>
-                <li style="--k:6"><span>QST 9.975%</span><b>5.56</b></li>
-                <li class="rs__big" style="--k:7"><span>Total</span><b>$64.11</b></li>
-                <li style="--k:8"><span>Debit</span><b>**** 0000</b></li>
-              </ul>
-              <span class="rs__bye">Thank you!</span>
-            </div>
-          </div>
-        </div>
-        <i class="rs__beam"></i>
-      </div>
-      <span class="rs__link"><svg class="ic"><use href="#i-down"/></svg></span>
-      <div class="rs__fiche">
-        <div class="rs__bar"><b>Expense</b><span class="bub bub--teal">Read from the receipt</span></div>
-        <div class="rs__body">
-          <div class="rs__f" style="--k:0"><span>Supplier</span><b>Corner Hardware</b></div>
-          <div class="rs__f" style="--k:1"><span>Date</span><b>Dec 4, 2026</b></div>
-          <div class="rs__f rs__f--sec" style="--k:2"><span>Items</span></div>
-          <div class="rs__f rs__f--it" style="--k:2"><span>2 × Deck screws</span><b>$24.98</b></div>
-          <div class="rs__f rs__f--it" style="--k:3"><span>1 × Silicone sealant</span><b>$8.79</b></div>
-          <div class="rs__f rs__f--it" style="--k:4"><span>1 × Saw blade</span><b>$21.99</b></div>
-          <div class="rs__f rs__f--tx" style="--k:5"><span>GST 5%</span><b>$2.79</b></div>
-          <div class="rs__f rs__f--tx" style="--k:6"><span>QST 9.975%</span><b>$5.56</b></div>
-          <div class="rs__f rs__f--tot" style="--k:7"><span>Total</span><b>$64.11</b></div>
-          <div class="rs__f" style="--k:8"><span>Payment method</span><b>Debit<em class="rs__chk">To check</em></b></div>
-          <div class="rs__go"><span>Save</span><span class="rs__ok"><svg class="ic"><use href="#i-check"/></svg>Saved</span></div>
-        </div>
-      </div>
-    </div>
-    <p class="rs__cap rv">Made-up receipt, simplified illustration. What gets filled in: the supplier, the date, the items with their quantity and price, the taxes, the total (tip included) and the payment method.</p>
-    <ul class="rs__pts">
-      <li class="rv" style="--i:0"><span class="rs__ic"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg></span><h3>On your phone</h3><p>The reading happens on your phone: no server, no account, nothing is sent.</p></li>
-      <li class="rv" style="--i:1"><span class="rs__ic"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg></span><h3>Canada and the United States</h3><p>GST, HST, QST and PST in Canada, sales taxes in the United States.</p></li>
-      <li class="rv" style="--i:2"><span class="rs__ic"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><h3>You always approve</h3><p>You always check before saving. Anything uncertain is marked “To check”.</p></li>
-      <li class="rv" style="--i:3"><span class="rs__ic"><svg class="ic" aria-hidden="true"><use href="#i-mark"/></svg></span><h3>It remembers your suppliers</h3><p>Correct a category or a payment method once: next time, it’s already filled in.</p></li>
-    </ul>
   </div>
 </section>
 
@@ -471,7 +409,7 @@
         <h3>Hours and expenses</h3>
         <ul>
           <li>A one-tap timer, with breaks</li>
-          <li>Expenses with a photo of the receipt, read on the phone</li>
+          <li><a href="#recus">Expenses with a photo of the receipt, read on the phone</a></li>
           <li>Mileage log</li>
           <li>A price list for your materials and your rates</li>
         </ul>
@@ -508,6 +446,68 @@
         </ul>
       </article>
     </div>
+  </div>
+</section>
+
+<!-- Receipt reading: the receipt goes through the scanner, the Expense form fills in -->
+<section class="scan" id="recus">
+  <div class="wrap">
+    <header class="sec-h sec-h--mid rv">
+      <p class="eyebrow eyebrow--mid">Receipt reading</p>
+      <h2>Snap your receipt, the expense fills itself in</h2>
+      <p class="lead">Tap “Scan expense” and take a photo of your purchase receipt: the scanner frames it, straightens it and cleans it up. The reading happens on your phone. You check, then you save.</p>
+    </header>
+    <div class="rs rv" data-scan aria-hidden="true">
+      <div class="rs__cam">
+        <span class="rs__tag"><svg class="ic"><use href="#i-scan"/></svg>Scan expense</span>
+        <div class="rs__frame">
+          <div class="rs__paper">
+            <div class="rs__tk">
+              <b class="rs__shop" style="--k:0">Corner Hardware</b>
+              <span class="rs__when" style="--k:1">2026-12-04 · 10:42 AM</span>
+              <ul>
+              <li style="--k:2"><span>2 × Deck screws</span><b>24.98</b></li>
+              <li style="--k:3"><span>Silicone sealant</span><b>8.79</b></li>
+              <li style="--k:4"><span>Saw blade</span><b>21.99</b></li>
+              </ul>
+              <ul class="rs__sum">
+                <li><span>Subtotal</span><b>55.76</b></li>
+                <li style="--k:5"><span>GST 5%</span><b>2.79</b></li>
+                <li style="--k:6"><span>QST 9.975%</span><b>5.56</b></li>
+                <li class="rs__big" style="--k:7"><span>Total</span><b>$64.11</b></li>
+                <li style="--k:8"><span>Debit</span><b>**** 0000</b></li>
+              </ul>
+              <span class="rs__bye">Thank you!</span>
+            </div>
+          </div>
+        </div>
+        <i class="rs__beam"></i>
+      </div>
+      <span class="rs__link"><svg class="ic"><use href="#i-down"/></svg></span>
+      <div class="rs__fiche">
+        <div class="rs__bar"><b>Expense</b><span class="bub bub--teal">Read from the receipt</span></div>
+        <div class="rs__body">
+          <div class="rs__f" style="--k:0"><span>Supplier</span><b>Corner Hardware</b></div>
+          <div class="rs__f" style="--k:1"><span>Date</span><b>Dec 4, 2026</b></div>
+          <div class="rs__f rs__f--sec" style="--k:2"><span>Items</span></div>
+          <div class="rs__f rs__f--it" style="--k:2"><span>2 × Deck screws</span><b>$24.98</b></div>
+          <div class="rs__f rs__f--it" style="--k:3"><span>1 × Silicone sealant</span><b>$8.79</b></div>
+          <div class="rs__f rs__f--it" style="--k:4"><span>1 × Saw blade</span><b>$21.99</b></div>
+          <div class="rs__f rs__f--tx" style="--k:5"><span>GST 5%</span><b>$2.79</b></div>
+          <div class="rs__f rs__f--tx" style="--k:6"><span>QST 9.975%</span><b>$5.56</b></div>
+          <div class="rs__f rs__f--tot" style="--k:7"><span>Total</span><b>$64.11</b></div>
+          <div class="rs__f" style="--k:8"><span>Payment method</span><b>Debit<em class="rs__chk">To check</em></b></div>
+          <div class="rs__go"><span>Save</span><span class="rs__ok"><svg class="ic"><use href="#i-check"/></svg>Saved</span></div>
+        </div>
+      </div>
+    </div>
+    <p class="rs__cap rv">Made-up receipt, simplified illustration. What gets filled in: the supplier, the date, the items with their quantity and price, the taxes, the total (tip included) and the payment method.</p>
+    <ul class="rs__pts">
+      <li class="rv" style="--i:0"><span class="rs__ic"><svg class="ic" aria-hidden="true"><use href="#i-lock"/></svg></span><h3>On your phone</h3><p>The reading happens on your phone: no server, no account, nothing is sent.</p></li>
+      <li class="rv" style="--i:1"><span class="rs__ic"><svg class="ic" aria-hidden="true"><use href="#i-globe"/></svg></span><h3>Canada and the United States</h3><p>GST, HST, QST and PST in Canada, sales taxes in the United States.</p></li>
+      <li class="rv" style="--i:2"><span class="rs__ic"><svg class="ic" aria-hidden="true"><use href="#i-check"/></svg></span><h3>You always approve</h3><p>You always check before saving. Anything uncertain is marked “To check”.</p></li>
+      <li class="rv" style="--i:3"><span class="rs__ic"><svg class="ic" aria-hidden="true"><use href="#i-mark"/></svg></span><h3>It remembers your suppliers</h3><p>Correct a category or a payment method once: next time, it’s already filled in.</p></li>
+    </ul>
   </div>
 </section>
 

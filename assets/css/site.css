@@ -330,8 +330,8 @@ ul,ol{margin:0;padding:0;list-style:none}
 }
 
 /* ---------- La lecture des reçus ---------- */
-/* La feuille se pose sur l'ouverture (le haut arrondi). Sans animation, on voit l'état final : le reçu redressé, la fiche remplie. */
-.scan{position:relative;z-index:1;margin-top:-28px;padding:var(--sec) 0 clamp(56px,8vw,96px);border-radius:28px 28px 0 0;background:radial-gradient(80% 46% at 50% 34%,rgba(var(--steel-rgb),.1),transparent 72%),linear-gradient(var(--box) 62%,var(--page));box-shadow:0 -14px 40px rgba(0,0,0,.4)}
+/* La feuille se pose sur les fonctions (le haut arrondi), et la feuille des documents se pose sur elle. Sans animation, on voit l'état final : le reçu redressé, la fiche remplie. */
+.scan{position:relative;z-index:1;margin-top:-28px;padding:var(--sec) 0 calc(clamp(56px,8vw,96px) + 28px);border-radius:28px 28px 0 0;background:radial-gradient(80% 46% at 50% 34%,rgba(var(--steel-rgb),.1),transparent 72%),linear-gradient(var(--box) 62%,var(--page));box-shadow:0 -14px 40px rgba(0,0,0,.4)}
 .scan .eyebrow{white-space:nowrap}
 .rs{--t0:3.3s;--dt:.52s;display:grid;gap:10px;justify-items:center;max-width:980px;margin-inline:auto}
 .rs__cam{position:relative;display:grid;place-items:center;width:100%;min-height:310px;padding:46px 16px 22px;border-radius:22px;overflow:hidden;background:radial-gradient(70% 60% at 50% 55%,#23262d,#08090b);border:1px solid rgba(255,255,255,.1)}
