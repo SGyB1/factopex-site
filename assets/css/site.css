@@ -258,6 +258,21 @@ ul,ol{margin:0;padding:0;list-style:none}
 .hero__h .ln>span{display:block}
 .hero__rule{display:block;width:96px;height:3px;margin-top:22px;border-radius:3px;background:linear-gradient(90deg,var(--brass),rgba(var(--champ-rgb),.3));transform-origin:0 50%}
 .hero__sub{margin-top:18px;max-width:30em;font-size:clamp(18px,2.3vw,22px);line-height:1.45;color:#D9DCE3}
+/* La fonction vedette, annoncée tout de suite : le lien mène à la section des reçus. */
+.hero__scan{display:flex;align-items:center;gap:12px;max-width:31em;text-wrap:balance;margin-top:18px;padding:10px 14px 10px 10px;border-radius:14px;border:1px solid rgba(var(--champ-rgb),.6);background:linear-gradient(100deg,rgba(var(--champ-rgb),.14),rgba(11,12,15,.72) 72%);color:var(--ink);font:600 17px/1.3 var(--body);text-decoration:none;transition:border-color .2s,transform .2s var(--ease)}
+.hero__scan:hover{border-color:var(--champ);color:#fff;transform:translateY(-2px)}
+.hero__scan-ic{position:relative;display:grid;place-items:center;flex:none;width:44px;height:44px;border-radius:12px;overflow:hidden;background:var(--filled);color:var(--steel);font-size:26px}
+.hero__scan-go{flex:none;margin-left:auto;font-size:19px;color:var(--champ)}
+.tiles--home .tile:last-child{position:relative}
+@media (prefers-reduced-motion:no-preference){
+  .js .hero__scan{animation:up .7s var(--ease) .82s both}
+  .hero__scan-ic::after{content:"";position:absolute;left:7px;right:7px;top:0;height:2px;border-radius:2px;background:#EAF3FF;opacity:0}
+  .hero.is-live .hero__scan-ic::after{animation:hs-line 2.4s ease-in-out 1.6s infinite}
+  .tiles--home .tile:last-child::after{content:"";position:absolute;inset:-1px;border-radius:inherit;border:1.5px solid var(--steel);opacity:0}
+  .hero.is-live .tiles--home .tile:last-child::after{animation:hs-ring 2.8s ease-out 2.2s infinite}
+  @keyframes hs-line{0%{opacity:0;transform:translateY(9px)}12%,88%{opacity:.85}50%{transform:translateY(33px)}100%{opacity:0;transform:translateY(9px)}}
+  @keyframes hs-ring{0%{opacity:.9;transform:scale(1)}55%,100%{opacity:0;transform:scale(1.16)}}
+}
 .hero__zero{display:flex;flex-wrap:wrap;gap:8px;margin-top:20px}
 .hero__zero li{display:flex;align-items:center;gap:7px;padding:8px 10px;border-radius:10px;background:rgba(11,12,15,.7);border:1px solid rgba(255,255,255,.1);font:600 16px/1 var(--body);color:#E6E9EE}
 .hero__zero .ic{font-size:17px;color:var(--steel)}
