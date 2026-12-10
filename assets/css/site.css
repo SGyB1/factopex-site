@@ -388,7 +388,7 @@ ul,ol{margin:0;padding:0;list-style:none}
 .rs__f--tot>span{color:#fff}
 .rs__f--tot>b{font-weight:700}
 .rs__chk{position:relative;display:inline-block;margin-left:8px;padding:3px 8px;border-radius:99px;background:var(--s-brass);color:#1F1A05;font:600 12px/1.2 var(--body);font-style:normal;white-space:nowrap;vertical-align:1px}
-/* Une fois approuvé, la pastille « À vérifier » devient un crochet vert. */
+/* Une fois la dépense enregistrée, la pastille « À vérifier » devient un crochet vert. */
 .rs__chk::after{content:"✓";position:absolute;inset:0;display:grid;place-items:center;border-radius:inherit;background:var(--s-green);color:#0d2a15;font-weight:700;opacity:0}
 .rs__go{position:relative;display:grid;place-items:center;min-height:50px;margin-top:16px;border-radius:13px;overflow:hidden;background:var(--fill);color:var(--fill-ink);font:600 17px/1 var(--body)}
 .rs__ok{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;gap:8px;background:var(--s-green);color:#0d2a15;opacity:0}
